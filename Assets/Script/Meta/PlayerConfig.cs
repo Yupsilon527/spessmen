@@ -6,12 +6,13 @@ using Variables;
 [Serializable]
 public class PlayerConfig : Initializable
 {
+    public bool hasTutorial = false;
     public string saveKey = "variables";
     public ShipScriptable playerCharacter;
     public VariableScope globalScope;
     public static PlayerConfig main;
     SerialziedTourney ser;
-
+    public bool tutorialEnabled => hasTutorial && playerCharacter.tutorialCharacter;
     protected override void Initialize()
     {
         if (main == null)
@@ -127,6 +128,8 @@ public class PlayerConfig : Initializable
         DataItemPlayer.main.FromData(playerCharacter);
         TourneyController.main.FreshStart();
         ViewManager.Instance.OnNewGameBegin();
+        if (tutorialEnabled)
+            ViewManager.Instance.InitTutorial();
     }
     public void StartNewGameFromSaveData()
     {

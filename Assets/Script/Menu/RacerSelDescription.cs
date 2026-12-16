@@ -6,6 +6,7 @@ public class RacerSelDescription : RacerSelComponent
 {
     public TextMeshProUGUI title, desc;
     public Image firstCup, secondCup, thirdCup,firstCupG, secondCupG, thirdCupG;
+    public Toggle tutorialToggle;
     public override void AssignScriptable(ShipScriptable ship)
     {
         base.AssignScriptable(ship);
@@ -13,9 +14,11 @@ public class RacerSelDescription : RacerSelComponent
 
         bool unlocked = ship.condition.IsUnlocked();
 
-        if (unlocked) { 
+        if (unlocked)
+        {
+            tutorialToggle?.gameObject?.SetActive(ship.tutorialCharacter);
 
-        title.text = LanguageController.main.Translate("Racers", ship.InternalName);
+            title.text = LanguageController.main.Translate("Racers", ship.InternalName);
 
         string[] names = ship.startingParts.Select(part => LanguageController.main.Translate("Parts", part.InternalName)).ToArray();
 
@@ -77,5 +80,10 @@ public class RacerSelDescription : RacerSelComponent
         firstCupG.gameObject.SetActive(false);
         secondCupG.gameObject.SetActive(false);
         thirdCupG.gameObject.SetActive(false);
+    }
+    public void ToggleTutorial(bool value)
+    {
+        if (        PlayerConfig.main!=null)
+        PlayerConfig.main.hasTutorial = value;
     }
 }

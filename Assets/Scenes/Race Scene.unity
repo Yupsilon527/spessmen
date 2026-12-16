@@ -612,6 +612,7 @@ MonoBehaviour:
   shop: {fileID: 234451781}
   settingsMenu: {fileID: 1421089998}
   confirmExitMenu: {fileID: 2018701395}
+  tutorialPrefab: {fileID: 5065920934492591306, guid: 47c7cfa31d548ec4689238cb8a4088b8, type: 3}
 --- !u!114 &1685758845
 MonoBehaviour:
   m_ObjectHideFlags: 0

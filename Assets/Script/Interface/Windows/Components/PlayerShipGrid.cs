@@ -7,6 +7,8 @@ public class PlayerShipGrid : MonoBehaviour
     DataItemShip myShip;
     public Image shipPreview;
     public GridPreview grid;
+    public float nextUpdate = 0;
+    public float gridUpdateTime = .2f;
 
     [Header("Colors")]
     public Color colorEnabled = Color.white;
@@ -91,5 +93,18 @@ public class PlayerShipGrid : MonoBehaviour
                 var display = grid.tile[y * myShip.width + x];
                 display.color = empty ? colorEnabled : colorOccupied;
             }
+    }
+    public void ForceHighlight()
+    {
+        nextUpdate = 0;
+    }
+    public void HighlightGrid(DataItemPart part, Vector2 center, int rotation)
+    {
+        if (nextUpdate < Time.time)
+        {
+            ViewManager.Instance.shop.playership.UpdatePlacementCondition(part, rotation);
+            ViewManager.Instance.shop.playership.UpdatePartPosition(part, center, rotation);
+            nextUpdate = Time.time + gridUpdateTime;
+        }
     }
 }

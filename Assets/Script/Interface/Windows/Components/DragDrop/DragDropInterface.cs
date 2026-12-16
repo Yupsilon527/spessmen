@@ -5,7 +5,8 @@ using UnityEngine;
 public class AbilityDragDropInterface : ShipPreview
 {
     public HashSet<DragDropToken> tokens = new();
-    // public UnitContainerDescriptipn desc;
+    public DragDropToken draggedToken;
+    public float dragStart = 0;
     protected override void Initialize()
     {
         base.Initialize();
@@ -75,8 +76,7 @@ public class AbilityDragDropInterface : ShipPreview
             if (slot.attachedToken != null && slot.attachedToken.mPart != null)
             {
                 var part = slot.attachedToken.mPart;
-                ship.parts.Remove(part);
-                ship.stash.Add(part);
+                ship.MovePartToStash(part);
             }
         }
         foreach (var slot in shopSlots)
@@ -84,7 +84,7 @@ public class AbilityDragDropInterface : ShipPreview
             if (slot.attachedToken != null)
             {
                 var part = slot.attachedToken.mPart;
-                ship.stash.Add(part);
+                ship.MovePartToStash(part);
             }
         }
 

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ViewManager : WindowManager
 {
@@ -10,6 +9,7 @@ public class ViewManager : WindowManager
     public ShopView shop;
     public GameObject settingsMenu;
     public GameObject confirmExitMenu;
+    public GameObject tutorialPrefab;
     public enum Views
     {
         shopView = 0,
@@ -23,7 +23,10 @@ public class ViewManager : WindowManager
         base.Initialize();
         CloseAux();
     }
-
+    public void InitTutorial()
+    {
+        Instantiate(tutorialPrefab, transform);
+    }
     public void ChangeView(Views view)
     {
         CloseAux();

@@ -7,12 +7,9 @@ using UnityEngine.UI;
 public class DragDropToken : PartButtonScaleable
 {
     public AbilityDragDropInterface parent;
-    float dragStart = 0;
     bool dragDropMode = false;
     public bool justPurchase = false;
     public EventTrigger eventTrigger;
-    float nextUpdate = 0;
-    public float gridUpdateTime = .2f;
 
     #region Rotate
     private void Update()
@@ -71,12 +68,12 @@ public class DragDropToken : PartButtonScaleable
         if (slot?.Interactable ?? false)
         {
             dragDropMode = true;
-            dragStart = Time.time;
-            // InfoOverlayController.main.Close();
+            parent.dragStart = Time.time;
+            parent.draggedToken = this;
             if (slot.slot == DragDropSlot.TokenSlot.build)
                 DataItemPlayer.main.car.RemovePart(mPart);
-            nextUpdate = 0;
 
+            ViewManager.Instance.shop.playership.ForceHighlight();
             ViewManager.Instance.shop.playership.UpdatePlacementCondition(mPart,rotation);
         }
     }
@@ -85,16 +82,13 @@ public class DragDropToken : PartButtonScaleable
         if (dragDropMode)
         {
             recttransform.position = Input.mousePosition;
-            if (nextUpdate < Time.time)
-            {
-                ViewManager.Instance.shop.playership.UpdatePlacementCondition(mPart, rotation);
-                ViewManager.Instance.shop.playership.UpdatePartPosition(mPart, transform.position + Delta(), rotation);
-                nextUpdate = Time.time + gridUpdateTime;
-            }
+            ViewManager.Instance.shop.playership.HighlightGrid(mPart, transform.position + Delta(), rotation);
         }
     }
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (parent.draggedToken == this)
+            parent.draggedToken = null;
         RaycastSlot();
         dragDropMode = false;
         ViewManager.Instance.shop.playership.UpdateVisual();
@@ -345,6 +339,6 @@ public class DragDropToken : PartButtonScaleable
     public override void AdjustRotation(int rotation)
     {
         base.AdjustRotation(rotation);
-        nextUpdate = 0;
+        ViewManager.Instance.shop.playership.ForceHighlight();
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Racer", menuName = "Data/Racer Data")]
 public class ShipScriptable : ModifierScriptable
 {
+    public bool tutorialCharacter = false;
     public Color baseColor;
     public Sprite portrait, blueprint;
     public GameObject prefab;

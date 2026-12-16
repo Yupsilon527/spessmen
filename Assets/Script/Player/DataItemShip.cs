@@ -158,7 +158,16 @@ public class DataItemShip : DataItemGrid
         {
             RegisterPart(placement, true);
             parts.Add(placement);
+            if (stash.Contains(placement))
+                stash.Remove(placement);
         }
+        return true;
+    }
+    public bool MovePartToStash(DataItemPart part)
+    {
+        if (parts.Contains(part))
+        parts.Remove(part);
+        stash.Add(part);
         return true;
     }
     public DataItemPart[] GetPartsOccupying(DataItemPart placement, int gridx, int gridy, int rot)
