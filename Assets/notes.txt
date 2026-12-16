@@ -3,12 +3,13 @@ TODO
 
 	"use again" ability mechanic 
 
-	tutorial
+	conditionals?
+		to use part
+		effects
+
+	double speed and infinity speed (display only)
 
 	descs funny sometimes?
-
-	see racer info in menu
-	see race info in game
 
 	turbo button toggle
 	see race info during race
@@ -26,6 +27,9 @@ TEST
 	unlockables
 
 FIX
+	bug >> variables encountered, won etc doubles when loading/saving
+
+
 	bug >> 2 items 1 stash slot
 	bug >> item erased when unequipted (nitro)
 
