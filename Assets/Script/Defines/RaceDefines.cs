@@ -7,7 +7,8 @@ public static class RaceDefines
     public const float raceLength = 20;
     public const float raceLengthLong = 1.5f;
 
-    public const float maxSpeed = float.MaxValue/33;
+    public const float maxDistance = float.MaxValue;
+    public const float maxSpeed = maxDistance * 0.3225f;
 
     public enum RacePhase
     {

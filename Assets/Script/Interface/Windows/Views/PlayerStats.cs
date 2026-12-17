@@ -26,9 +26,9 @@ public class PlayerStats : Initializable
             if (position != null)
                 position.text = (TourneyController.main.ongoingRace.GetPositionForRacer(player) + 1).ToString();
             if (distance != null)
-                distance.text = $"{Mathf.RoundToInt(player.position.distanceTraveled * 10) / 10}m";
+                distance.text = $"{Mathf.Min(player.position.distanceTraveled,RaceDefines.maxDistance).ToString("F1")}m";
             if (speed != null)
-                speed.text = (Mathf.RoundToInt(player.stats.realSpeed * 10) / 10).ToString()+"km/h";
+                speed.text = player.stats.realSpeed.ToString("F1")+"km/h";
             if (boostspeed != null)
                 boostspeed.text = (Mathf.RoundToInt(player.stats.boosterSpeed * 10) / 10).ToString()+"km/h";
             if (basespeed != null)

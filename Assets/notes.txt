@@ -3,9 +3,12 @@ TODO
 
 	"use again" ability mechanic 
 
-	conditionals?
-		to use part
-		effects
+	EFFECT REFACTOR
+		conditionals?
+			to use part
+			effects
+		use on player
+
 
 	double speed and infinity speed (display only)
 

@@ -5,11 +5,13 @@ using static ShipDefines;
 [Serializable]
 public class RacerStatsTable : RacerComponent
 {
+    //speed
     public float realSpeed;
-    public float gasTotal;
     public float baseSpeed;
     public float boosterSpeed;
     public float alteredSpeed;
+    //speed
+    public float gasTotal;
     bool requiresUpdate = false;
     bool brokenSoundBarrier = false;
 
@@ -61,7 +63,7 @@ public class RacerStatsTable : RacerComponent
             }
         }
         realSpeed += alteredSpeed;
-        realSpeed = Mathf.Clamp(realSpeed * racer.GetPropertyMultiplicative(ModifierDefines.Property.total_speed_percent), 0, RaceDefines.maxSpeed);
+        realSpeed = Mathf.Clamp(realSpeed * racer.GetPropertyMultiplicative(ModifierDefines.Property.total_speed_percent), 0, float.PositiveInfinity);
 
         if (!brokenSoundBarrier && realSpeed > soundBarrierSpeed)
         {

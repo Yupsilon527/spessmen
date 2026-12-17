@@ -84,25 +84,26 @@ public class ArenaController : MonoBehaviour
     public void UpdateRacerPositions()
     {
         var playerRacer = GetPlayerToon();
-        float posDelta = TourneyController.main?.ongoingRace?.lapDistance ?? 200;
+        float posDelta = TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
         foreach (var racer in racers)
         {
-            float relativePosition = Mathf.Min(racer.racer.position.distanceTraveled - playerRacer.racer.position.distanceTraveled);
+            float relativePosition = Mathf.Min(racer.racer.position.distanceTraveled - playerRacer.racer.position.distanceTraveled,RaceDefines.maxSpeed);
             if (relativePosition == 0) continue;
 
+            float distance = Mathf.Min(RaceDefines.maxDistance, racer.racer.position.distanceTraveled);
             float m = 9;
             float dd = distanceDelta * TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
-            float df = distanceFarAwayDelta * TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
+            float df = distanceFarAwayDelta * posDelta;
             if (racer.racer.position.distanceTraveled > playerRacer.racer.position.distanceTraveled)
             {
                 dd *= aheadDelta;
                 df *= aheadDelta;
             }
 
-            if (racer.racer.position.distanceTraveled < minDistance)
+            if (distance < minDistance)
             {
-                float t = Mathf.Clamp01(racer.racer.position.distanceTraveled / minDistance);
-                float nearStartMultiplier = 1f / (racer.racer.position.distanceTraveled * m);
+                float t = Mathf.Clamp01(distance  / minDistance);
+                float nearStartMultiplier = 1f / (distance * m);
                 nearStartMultiplier = Mathf.Max(m + nearStartMultiplier / 3, nearStartMultiplier);
                 float multiplier = Mathf.SmoothStep(nearStartMultiplier, 1f, t);
 
@@ -112,7 +113,8 @@ public class ArenaController : MonoBehaviour
 
         }
 
-        float worldScroll = Mathf.Min(playerRacer.racer.stats.realSpeed * a, b);
+        float speed = Mathf.Min(RaceDefines.maxSpeed, playerRacer.racer.stats.realSpeed);
+        float worldScroll = Mathf.Min(speed * a, b);
         if (playerRacer.racer.IsStunned()) worldScroll = 0;
         parallax?.SetWorldDelta(worldScroll);
     }
@@ -120,11 +122,14 @@ public class ArenaController : MonoBehaviour
     {
         foreach (var racer in racers)
         {
-            if (TourneyController.main.currentPhase > TourneyController.TourneyPhase.setup && !racer.toon.nextAlertTime.IsRunning() && racer.racer.stats.realSpeed != racer.displaySpeed)
+            float realSpeed = Mathf.Min(RaceDefines.maxSpeed, racer.racer.stats.realSpeed);
+            if (TourneyController.main.currentPhase > TourneyController.TourneyPhase.setup && !racer.toon.nextAlertTime.IsRunning() && realSpeed != racer.displaySpeed)
             {
-                float delta = racer.racer.stats.realSpeed - racer.displaySpeed;
+                float delta = realSpeed - racer.displaySpeed;
+                if (delta != 0) { 
                 racer.Alert(delta.ToString("F1"), delta < 0 ? Color.red : Color.white, "center");
-                racer.displaySpeed = racer.racer.stats.realSpeed;
+                racer.displaySpeed = realSpeed;
+            }
             }
             racer.toon.animator.SetBool("Driving", TourneyController.main.currentPhase >= TourneyController.TourneyPhase.racing && racer.displaySpeed > 0);
 

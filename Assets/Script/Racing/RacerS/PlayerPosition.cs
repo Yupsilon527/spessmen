@@ -24,7 +24,7 @@ public class RacerPosition : RacerComponent
                 float dt =  (racer.IsStunned()) ? 0 : Time.fixedDeltaTime;
                 int lastLap = currentLap;
                 bool raceStart = distanceTraveled == 0;
-                distanceTraveled += racer.stats.realSpeed * dt;
+                distanceTraveled += Mathf.Min(RaceDefines.maxSpeed,racer.stats.realSpeed) * dt;
                 if (raceStart) return;
 
                 int position = TourneyController.main.ongoingRace.GetPositionForRacer(racer);

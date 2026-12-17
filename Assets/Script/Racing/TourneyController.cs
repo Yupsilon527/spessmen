@@ -328,7 +328,9 @@ public class TourneyController : Initializable
         float distanceGold = 0;
         if (playerPos == 0)
         {
-            distanceGold = Mathf.Min(Mathf.FloorToInt((ongoingRace.racers[0].position.distanceTraveled - ongoingRace.racers[1].position.distanceTraveled) * EconomyDefines.constantGoldPerDistance), EconomyDefines.performanceGoldCap) * diffMult;
+            float playerDist = Mathf.Min(RaceDefines.maxDistance, ongoingRace.racers[0].position.distanceTraveled);
+            float rivalDist = Mathf.Min(RaceDefines.maxDistance, ongoingRace.racers[0].position.distanceTraveled);
+            distanceGold = Mathf.Min(Mathf.FloorToInt((playerDist - rivalDist) * EconomyDefines.constantGoldPerDistance), EconomyDefines.performanceGoldCap) * diffMult;
         }
 
         DataItemPlayer.main.scope.SetVariable("gold_race", finishGold);

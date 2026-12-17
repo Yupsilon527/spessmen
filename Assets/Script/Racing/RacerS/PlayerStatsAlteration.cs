@@ -61,7 +61,7 @@ public class PlayerStatsAlteration
     public virtual void GiveToPlayer(Racer caster, Racer target, Ability source, float mult, int repeats)
     {
         bool self = caster == target;
-        float oldSpeed = target.stats.realSpeed;
+        float oldSpeed = Mathf.Min(RaceDefines.maxSpeed, target.stats.realSpeed);
 
         if (target == caster)
         {
