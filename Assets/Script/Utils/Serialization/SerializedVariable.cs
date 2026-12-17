@@ -25,7 +25,7 @@ namespace Variables
     public class Variable
     {
         public bool incremental = false;
-        float Value;
+        float Value = 0;
         public Variable(float value, bool i)
         {
             SetFloatValue(value);
