@@ -58,7 +58,7 @@ public class PlayerStatsAlteration
     {
         return target != null;
     }
-    public virtual void GiveToPlayer(Racer caster, Racer target, Ability source, float mult, bool mainCast)
+    public virtual void GiveToPlayer(Racer caster, Racer target, Ability source, float mult, int repeats)
     {
         bool self = caster == target;
         float oldSpeed = target.stats.realSpeed;
@@ -173,12 +173,12 @@ public class PlayerStatsAlteration
                 }
                 break;
             case StatType.UseAgain:
-                float uses = mainCast ?  GetEffectiveChange(caster, mult, self) : 0;
+                float uses = repeats==0 ?  GetEffectiveChange(caster, mult, self) : 0;
                 for (int i = 0; i < uses; i++)
                 {
                     if (uses - i > 1 || UnityEngine.Random.value < uses - 1)
                     {
-                        source.Activate(PartEvent.OnActivated, true);
+                        source.Activate(PartEvent.OnActivated, repeats+1);
                     }
                 }
 
@@ -199,9 +199,9 @@ public class ConditionalPartAltetration : PlayerStatsAlteration
     {
         return base.CanAffectRacer(target) && RacerMeetsCondition(target, condition, conditionCheck);
     }
-    public override void GiveToPlayer(Racer caster, Racer target, Ability source, float mult, bool maincast)
+    public override void GiveToPlayer(Racer caster, Racer target, Ability source, float mult, int repeats)
     {
-        base.GiveToPlayer(caster, target, source, mult, maincast);
+        base.GiveToPlayer(caster, target, source, mult, repeats);
     }
 
 }

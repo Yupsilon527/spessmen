@@ -4,12 +4,12 @@
 public class AlterStatsEffectSo : BaseEffectSo
 {
     public PlayerStatsAlteration alteration;
-    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m, bool a)
+    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m, int r)
     {
-        bool _ = base.AffectOnRacer(c, t, s, m, a);
+        bool _ = base.AffectOnRacer(c, t, s, m, r);
         if (_ && s != null)
         {
-            alteration.GiveToPlayer(c, t, s, m, a);
+            alteration.GiveToPlayer(c, t, s, m, r);
         }
         return _;
     }

@@ -4,7 +4,7 @@ using UnityEngine;
 [Serializable]
 public class AbilityData
 {
-    public delegate void AbilityFunction(Racer caster, Racer target, Ability source, float mult, bool mc);
+    public delegate void AbilityFunction(Racer caster, Racer target, Ability source, float mult, int r);
     public class AbilityListener
     {
         public RaceDefines.AbilityTarget effectSource, effectTarget;

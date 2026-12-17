@@ -65,7 +65,16 @@ public partial class ShopView : ViewBase
 
         if (resetCost != null)
         {
-            resetCost.text = EconomyDefines.FormatGold(GetResetCost());
+            var resetPrice = GetResetCost();
+            if (resetPrice == 0)
+            {
+                int freeRrrolls = (int)(DataItemPlayer.main.econ.freerolls.GetValue() + (DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.shop_resets) - DataItemPlayer.main.shop.numRerolls));
+                resetCost.text = LanguageController.main.Translate("UI Table", "Free") + " x" + freeRrrolls;
+            }
+            else
+            {
+                resetCost.text = EconomyDefines.FormatGold(resetPrice);
+            }
         }
 
         for (int i = 0; i < itemButtonSelection.Length; i++)
@@ -84,7 +93,7 @@ public partial class ShopView : ViewBase
     }
     float GetResetCost()
     {
-        if (DataItemPlayer.main.shop.numRerolls < DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.shop_resets))
+        if (DataItemPlayer.main.econ.freerolls.GetValue()>0  || DataItemPlayer.main.shop.numRerolls < DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.shop_resets))
             return 0;
         return Mathf.Max(1, Mathf.Floor((1 + (TourneyController.main.GetCurrentRaceIndex())) * (DataItemPlayer.main.shop.numRerolls + 1) * .6f));
     }

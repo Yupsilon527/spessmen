@@ -64,6 +64,7 @@ public static class ShipDefines
         OnPurchased = 14,
         OnSold = 15,
         OnDestroyed = 16,
+        OnRaceFinish = 17,
     }
     public enum PartCondition
     {

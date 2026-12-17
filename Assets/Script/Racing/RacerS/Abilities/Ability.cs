@@ -64,9 +64,9 @@ public class Ability : Countdown
             && (data.function != ShipDefines.PartEvent.OnActivated || !caster.GetState(ModifierDefines.State.ActivesJammed))
             && ShipDefines.RacerMeetsCondition(caster, data.condition, data.conditionCheck);
     }
-    public void ActivateOnRacer(float strength = 1, bool mainCast = false)
+    public void ActivateOnRacer(float strength = 1, int repeats = 0)
     {
-        if (mainCast) Use();
+        if (repeats==0) Use();
         TourneyController.main.Inspect($"{caster} uses ability {data.InternalName} at {data.function}");
 
         if (data.function == ShipDefines.PartEvent.OnActivated)
@@ -77,10 +77,10 @@ public class Ability : Countdown
             var source = RaceDefines.GetRacerRelative(this.caster, action.effectSource);
             var target = RaceDefines.GetRacerRelative(this.caster, action.effectTarget);
             TourneyController.main.Inspect($"{source} uses ability {data.function} on {target}");
-            action.action(source, target, this, strength, mainCast);
+            action.action(source, target, this, strength, repeats);
         }
     }
-    public bool Activate(ShipDefines.PartEvent evt, bool freeUse)
+    public bool Activate(ShipDefines.PartEvent evt, int repeats)
     {
         if (evt == data.function && (evt == ShipDefines.PartEvent.OnRaceStart || CanBeActivated()))
         {
@@ -89,7 +89,7 @@ public class Ability : Countdown
             float fCost = GetFuelCost();
 
             float strength = 1;
-            if (!freeUse && fCost > 0 && fuel < fCost)
+            if (repeats == 0 && fCost > 0 && fuel < fCost)
             {
                 if (data.overflow == ItemDefines.OverflowBehavior.chanceToFail)
                 {
@@ -116,7 +116,7 @@ public class Ability : Countdown
             }
             if (strength > 0)
             {
-                ActivateOnRacer(strength, !freeUse);
+                ActivateOnRacer(strength, repeats);
 
                 if (data.classification == ItemDefines.PartType.gadget)
                     caster.ListenToEvent(ShipDefines.PartEvent.OnGadgetActivate);
@@ -131,7 +131,7 @@ public class Ability : Countdown
                     else
                         caster.ListenToEvent(ShipDefines.PartEvent.OnFastAbilityActivate);
             }
-            if (!freeUse && fCost > 0)
+            if (repeats==0 && fCost > 0)
             {
                 caster.abilities.fuel.SubstractedValue(fCost);
                 caster.ListenToEvent(ShipDefines.PartEvent.OnFuelSpent);

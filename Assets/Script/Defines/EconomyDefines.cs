@@ -25,6 +25,6 @@ public static class EconomyDefines
     public static string FormatGold(float value)
     {
         int playerGoldvalue = Mathf.CeilToInt(value);
-        return playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+        return playerGoldvalue == 0 ? LanguageController.main.Translate("UI Table", "Free") : playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
     }
 }

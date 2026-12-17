@@ -15,9 +15,9 @@ public class CreateEffectSO : VisualEffectSO
     public GameObject EffectPrefab;
 
 
-    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m,bool a)
+    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m,int r)
     {
-        bool _ = base.AffectOnRacer(c, t, s, m,a);
+        bool _ = base.AffectOnRacer(c, t, s, m,r);
         if (_ && s!=null)
         {
             RacerToonTable toonTable = ArenaController.main.GetToonForRacer(t);

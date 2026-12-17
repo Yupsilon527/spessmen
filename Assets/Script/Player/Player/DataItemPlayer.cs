@@ -68,7 +68,7 @@ public class DataItemPlayer : Initializable
                 if (a.function != evt) continue;
                 foreach (var e in a.actions)
                 {
-                    e.AffectOnRacer(racer, racer, null, 1, true);
+                    e.AffectOnRacer(racer, racer, null, 1, 1);
                 }
             }
         }

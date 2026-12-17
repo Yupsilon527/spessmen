@@ -33,8 +33,8 @@ public class AbilityScriptable
              actions = actions.Select ( a=> new AbilityData.AbilityListener() {  
                  effectSource = a.effectSource, 
                  effectTarget = a.effectTarget,  
-                 action = (Racer caster, Racer target, Ability source, float mult, bool main) => {  
-                     a.AffectOnRacer(caster, target, source, mult, main); 
+                 action = (Racer caster, Racer target, Ability source, float mult, int reps) => {  
+                     a.AffectOnRacer(caster, target, source, mult, reps); 
                  }
              } ).ToArray(),
         };

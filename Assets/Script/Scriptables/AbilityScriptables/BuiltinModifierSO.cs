@@ -15,9 +15,9 @@ public class BuiltinModifierSO : BaseEffectSo
         Jammed = 2,
     }
     public BuiltInModifierType BuiltinType;
-    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m, bool a)
+    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m, int r)
     {
-        bool _ = base.AffectOnRacer(c, t, s, m,a);
+        bool _ = base.AffectOnRacer(c, t, s, m,r);
         if (_ && s != null)
         {
             t.modifiers.Add(GetBuiltinModifier(s, t));

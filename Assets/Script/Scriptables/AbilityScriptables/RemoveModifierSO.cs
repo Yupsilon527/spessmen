@@ -5,9 +5,9 @@ public class RemoveModifierSO : BaseEffectSo
 {
     public string modifierName;
 
-    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m, bool a)
+    public override bool AffectOnRacer(Racer c, Racer t, Ability s, float m, int r)
     {
-        bool _ = base.AffectOnRacer(c, t, s, m, a);
+        bool _ = base.AffectOnRacer(c, t, s, m, r);
         if (_ && s != null)
         {
             t.modifiers.Remove(t.modifiers.Filter(modifierName), false, true);

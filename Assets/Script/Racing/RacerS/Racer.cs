@@ -61,6 +61,9 @@ public class Racer
             case RaceDefines.RacePhase.RaceTick:
                 ListenToEvent(ShipDefines.PartEvent.OnTimePass);
                 break;
+            case RaceDefines.RacePhase.RaceEnd:
+                ListenToEvent(ShipDefines.PartEvent.OnRaceFinish);
+                break;
         }
     }
     public void ListenToEvent(ShipDefines.PartEvent evt)
