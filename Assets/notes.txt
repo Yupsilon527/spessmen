@@ -1,24 +1,12 @@
 TODO
 	3... 2... 1...
 
-	"use again" ability mechanic 
-
-	EFFECT REFACTOR
-		conditionals?
-			to use part
-			effects
-		use on player
-
-
-	double speed and infinity speed (display only)
+	store max speed?
 
 	descs funny sometimes?
 
 	turbo button toggle
 	see race info during race
-
-	nitro particles
-	nitro animations
 
 	content
 		new character
@@ -26,6 +14,9 @@ TODO
 
 
 TEST
+	"use again" ability mechanic 
+	double speed and infinity speed (display only)
+
 	stats and stat collection
 	unlockables
 
@@ -51,6 +42,12 @@ QoL
 		unlockables taht don't fire alert
 
 FEA
+	EFFECT REFACTOR
+		conditionals?
+			to use part
+			effects
+		use on player
+
 	alerts
 		part use
 
