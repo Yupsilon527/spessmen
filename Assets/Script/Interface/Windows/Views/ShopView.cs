@@ -65,7 +65,7 @@ public partial class ShopView : ViewBase
 
         if (resetCost != null)
         {
-            var resetPrice = GetResetCost();
+            var resetPrice = DataItemPlayer.main.shop.GetResetCost();
             if (resetPrice == 0)
             {
                 int freeRrrolls = (int)(DataItemPlayer.main.econ.freerolls.GetValue() + (DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.shop_resets) - DataItemPlayer.main.shop.numRerolls));
@@ -86,16 +86,10 @@ public partial class ShopView : ViewBase
     }
     public void ResetButtonFunction()
     {
-        if (DataItemPlayer.main.econ.gold.ChargeValue(GetResetCost()))
+        if (DataItemPlayer.main.econ.SpendGold(DataItemPlayer.main.shop. GetResetCost()))
         {
             ResetStore(false, false);
         }
-    }
-    float GetResetCost()
-    {
-        if (DataItemPlayer.main.econ.freerolls.GetValue()>0  || DataItemPlayer.main.shop.numRerolls < DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.shop_resets))
-            return 0;
-        return Mathf.Max(1, Mathf.Floor((1 + (TourneyController.main.GetCurrentRaceIndex())) * (DataItemPlayer.main.shop.numRerolls + 1) * .6f));
     }
     public override void OnOpened()
     {

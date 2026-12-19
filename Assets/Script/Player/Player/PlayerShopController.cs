@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 public class PlayerShopController : PlayerComponent
 {
@@ -28,6 +29,7 @@ public class PlayerShopController : PlayerComponent
             }
             player.TriggerEventOutOfRace(ShipDefines.PartEvent.ShopRerolled,false);
             player.score.GiveChaos(ItemDefines.chaosPerShopReset);
+            player.scope.GetVariable("player_rerolls").Change(Variables.Change.Case.add, 1);
         }
         RegenerateShopItems(8);
         foreach (var item in itemActions)
@@ -41,7 +43,7 @@ public class PlayerShopController : PlayerComponent
         if (ResourceCache.main == null) return;
 
         List<PartScriptable> priorityParts = new();
-        priorityParts.AddRange(DataItemPlayer.main.car.parts.Select(p => p.scriptable));
+        priorityParts.AddRange(player.car.parts.Select(p => p.scriptable));
         var playerPartsArray = priorityParts.ToArray();
         priorityParts.Clear();
         foreach (var part in playerPartsArray)
@@ -52,8 +54,8 @@ public class PlayerShopController : PlayerComponent
             }
         }
         int level = TourneyController.main.GetCurrentRaceIndex();
-        int fullslots = DataItemPlayer.main.car.CountTilesTotal();
-        float luckCoefficient = ItemDefines.LuckNumber(DataItemPlayer.main?.GetPropertySpeculative(ModifierDefines.Property.luck_bonus) ?? 0);
+        int fullslots = player.car.CountTilesTotal();
+        float luckCoefficient = ItemDefines.LuckNumber(player?.GetPropertySpeculative(ModifierDefines.Property.luck_bonus) ?? 0);
 
         List<WeightPart> valid = new();
         foreach (var item in ResourceCache.main.parts.Where((PartScriptable item) => item.IsUnlocked()))
@@ -77,7 +79,7 @@ public class PlayerShopController : PlayerComponent
         for (int i = 0; i < total; i++)
         {
             var newItem = new PurchaseData(valid);
-            var seenCount = DataItemPlayer.main.scope.GetVariable("item_seen_" + newItem.scriptable.InternalName);
+            var seenCount = player.scope.GetVariable("item_seen_" + newItem.scriptable.InternalName);
 
             if (i < itemActions.Count)
             {
@@ -95,5 +97,11 @@ public class PlayerShopController : PlayerComponent
             }
             player.score.GiveLuck(newItem.scriptable.boonRarity);
         }
+    }
+    public  float GetResetCost()
+    {
+        if (player.econ.freerolls.GetValue() > 0 || player.shop.numRerolls < player.GetPropertySpeculative(ModifierDefines.Property.shop_resets))
+            return 0;
+        return Mathf.Max(1, Mathf.Floor((1 + (TourneyController.main.GetCurrentRaceIndex())) * (player.shop.numRerolls + 1) * .6f));
     }
 }

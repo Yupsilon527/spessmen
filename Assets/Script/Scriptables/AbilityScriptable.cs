@@ -34,7 +34,7 @@ public class AbilityScriptable
                  effectSource = a.effectSource, 
                  effectTarget = a.effectTarget,  
                  action = (Racer caster, Racer target, Ability source, float mult, int reps) => {  
-                     a.AffectOnRacer(caster, target, source, mult, reps); 
+                     a.AffectRacer(caster, target, source, mult, reps); 
                  }
              } ).ToArray(),
         };

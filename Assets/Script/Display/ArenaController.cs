@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -38,11 +39,17 @@ public class ArenaController : MonoBehaviour
     public GameObject racerPrefab, opponentPrefab;
     public HashSet<RacerToonTable> racers = new();
     [Header("Toon Distance Delta")]
+ [NonSerialized]   public float distanceHalf = 1;
+    [NonSerialized] public float viewportScale = 1;
+
+
     public float distanceFarAway = .5f;
     public float distanceDelta = 100;
     public float distanceFarAwayDelta = 30;
     public float aheadDelta = .5f;
+    public float closeDelta = .5f;
     public float minDistance = 12;
+    public float closeDistance = .33f;
     [Header("World Scroll")]
     public float a = 45;
     public float b = 1600;
@@ -60,6 +67,8 @@ public class ArenaController : MonoBehaviour
     }
     private void OnEnable()
     {
+        viewportScale = camera.orthographicSize * camera.aspect * 1.5f;
+
         foreach (var racer in racers)
         {
             racer.displaySpeed = racer.racer.stats.realSpeed;
@@ -77,40 +86,70 @@ public class ArenaController : MonoBehaviour
     }
     public void OnNewRaceBegin()
     {
+        distanceHalf = (TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase) * .5f;
+        distanceDelta = 1 / distanceHalf;
+
         ResetAnimations();
         UpdateRacerPositions();
         HandleFloatingText();
+
+        foreach (var racer in racers)
+            racer.toon?.rivalLabel?.gameObject?.SetActive(racer.racer == TourneyController.main.GetPlayerRival());
     }
     public void UpdateRacerPositions()
     {
         var playerRacer = GetPlayerToon();
-        float posDelta = TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
+        float lapDistane = TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
+        float closeDistane = lapDistane * closeDistance;
         foreach (var racer in racers)
         {
-            float relativePosition = Mathf.Min(racer.racer.position.distanceTraveled - playerRacer.racer.position.distanceTraveled,RaceDefines.maxSpeed);
-            if (relativePosition == 0) continue;
-
             float distance = Mathf.Min(RaceDefines.maxDistance, racer.racer.position.distanceTraveled);
-            float m = 9;
-            float dd = distanceDelta * TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
-            float df = distanceFarAwayDelta * posDelta;
-            if (racer.racer.position.distanceTraveled > playerRacer.racer.position.distanceTraveled)
+            float relativePosition = Mathf.Min(distance - playerRacer.racer.position.distanceTraveled,RaceDefines.maxSpeed) ;
+            if (relativePosition == 0)
             {
-                dd *= aheadDelta;
-                df *= aheadDelta;
+                racer.toon.transform.position *= 0;
+                continue;
             }
+            float fA = relativePosition % lapDistane;
+            if (fA > lapDistane * .5f)
+                fA -= lapDistane;
 
+
+            float fB = (fA > lapDistane*.5f ? (fA - lapDistane) : fA ) ;
+            if (fA > closeDistane)
+            {
+                fB = (closeDistane * distanceDelta + (fA - closeDistane) * distanceFarAway);
+            }
+            else if (fA<-closeDistane)
+            {
+                fB = closeDistane * distanceDelta + (fA + closeDistane) * distanceFarAway;
+            }
+            if (fA > 0)
+            {
+                fB *= aheadDelta;
+            }
             if (distance < minDistance)
             {
-                float t = Mathf.Clamp01(distance  / minDistance);
-                float nearStartMultiplier = 1f / (distance * m);
-                nearStartMultiplier = Mathf.Max(m + nearStartMultiplier / 3, nearStartMultiplier);
-                float multiplier = Mathf.SmoothStep(nearStartMultiplier, 1f, t);
-
-                relativePosition *= multiplier;
+                float distanceDelta = distance / minDistance;
+                fB = closeDelta * distanceDelta + fB * (1 - distanceDelta);
             }
-            racer.toon.transform.position = Vector3.right * ((Mathf.Min(Mathf.Abs(1 + relativePosition), posDelta) / dd + Mathf.Max(Mathf.Abs(relativePosition) - posDelta, 0) * distanceFarAway / df) * Mathf.Sign(relativePosition));
+                fB *= distanceDelta;
 
+            float m = 9;
+            float dd = distanceDelta * distanceHalf;
+            float df = distanceFarAwayDelta * lapDistane;
+
+            /* if (distance < minDistance)
+             {
+                 float t = Mathf.Clamp01(distance  / minDistance);
+                 float nearStartMultiplier = 1f / (distance * m);
+                 nearStartMultiplier = Mathf.Max(m + nearStartMultiplier / 3, nearStartMultiplier);
+                 float multiplier = Mathf.SmoothStep(nearStartMultiplier, 1f, t);
+
+                 relativePosition *= multiplier;
+             }*/
+            //racer.toon.transform.position = Vector3.right * ((Mathf.Min(Mathf.Abs(1 + relativePosition), lapDistane) / dd + Mathf.Max(Mathf.Abs(relativePosition) - lapDistane, 0) * distanceFarAway / df) * Mathf.Sign(relativePosition));
+            racer.toon.transform.position = Vector3.right * (fB * viewportScale);
         }
 
         float speed = Mathf.Min(RaceDefines.maxSpeed, playerRacer.racer.stats.realSpeed);

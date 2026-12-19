@@ -112,6 +112,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Toon
       objectReference: {fileID: 0}
+    - target: {fileID: 7306362171057269628, guid: 8d29708337e09d440ac0247bd606d0d5, type: 3}
+      propertyPath: rivalLabel
+      value: 
+      objectReference: {fileID: 2178385882934497463}
     - target: {fileID: 8417559954002900126, guid: 8d29708337e09d440ac0247bd606d0d5, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
@@ -149,3 +153,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d29708337e09d440ac0247bd606d0d5, type: 3}
+--- !u!1 &2178385882934497463 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7147727405634089781, guid: 8d29708337e09d440ac0247bd606d0d5, type: 3}
+  m_PrefabInstance: {fileID: 9010289293728260994}
+  m_PrefabAsset: {fileID: 0}

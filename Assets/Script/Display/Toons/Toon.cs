@@ -6,6 +6,7 @@ public class Toon : MonoBehaviour
     public Animator animator;
     public CharacterResolver character;
     public PlayerStats overlay;
+    public GameObject rivalLabel;
     public Countdown nextAlertTime = new();
     public enum AlertImportance
     {

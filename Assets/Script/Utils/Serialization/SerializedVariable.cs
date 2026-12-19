@@ -25,7 +25,7 @@ namespace Variables
     public class Variable
     {
         public bool incremental = false;
-        float Value = 0;
+        float _value = 0;
         public Variable(float value, bool i)
         {
             SetFloatValue(value);
@@ -46,47 +46,47 @@ namespace Variables
         }
         public void SetBoolValue(bool nValue)
         {
-            Value = nValue ? 1 : 0;
+            _value = nValue ? 1 : 0;
         }
         public bool GetBoolValue()
         {
-            return Value > 0;
+            return _value > 0;
         }
         public void SetFloatValue(float nValue)
         {
-            Value = nValue;
+            _value = nValue;
         }
         public float GetFloatValue()
         {
-            return Value;
+            return _value;
         }
-        public void Change(Change.Case change, float value)
+        public void Change(Change.Case change, float amount)
         {
             switch (change)
             {
                 case Variables.Change.Case.set:
                     if (!incremental)
-                        Value = value;
+                        _value = amount;
                     break;
                 case Variables.Change.Case.min:
                     if (!incremental)
-                        Value = Mathf.Min(Value, value);
+                        _value = Mathf.Min(_value, amount);
                     break;
                 case Variables.Change.Case.max:
                     if (!incremental)
-                        Value = Mathf.Max(Value, value);
+                        _value = Mathf.Max(_value, amount);
                     break;
                 case Variables.Change.Case.add:
-                    Value += value;
+                    _value += amount;
                     break;
                 case Variables.Change.Case.substract:
-                    Value -= value;
+                    _value -= amount;
                     break;
                 case Variables.Change.Case.multiply:
-                    Value *= value;
+                    _value *= amount;
                     break;
                 case Variables.Change.Case.divide:
-                    Value /= value;
+                    _value /= amount;
                     break;
             }
         }

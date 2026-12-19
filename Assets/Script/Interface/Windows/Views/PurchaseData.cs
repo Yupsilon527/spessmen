@@ -107,9 +107,9 @@ public class PurchaseData
     }
     public bool MakePurchase(DataItemPlayer purchasingPlayaer)
     {
-        if (CanBePurchased(purchasingPlayaer) && purchasingPlayaer.econ.gold.GetValue() >= purchaseCost)
+        if (CanBePurchased(purchasingPlayaer) && purchasingPlayaer.econ.CanAfford( purchaseCost))
         {
-            purchasingPlayaer.econ.gold.SubstractedValue(purchaseCost);
+            purchasingPlayaer.econ.SpendGold(purchaseCost);
             wasPurchased = true;
 
             var buyCount = DataItemPlayer.main.scope.GetVariable("item_purchased_" + scriptable.InternalName);

@@ -64,7 +64,7 @@ public class TourneyController : Initializable
 
                 if (cRi % rTotal == rTotal - 1)
                 {
-                    ongoingRace.modifier = (RaceDefines.RaceModifiers)Mathf.FloorToInt(RaceDefines.BasicModifiersCount + Random.value * ((int)RaceDefines.RaceModifiers.Total -RaceDefines.BasicModifiersCount));
+                    ongoingRace.modifier = (RaceDefines.RaceModifiers)Mathf.FloorToInt(RaceDefines.BasicModifiersCount + Random.value * ((int)RaceDefines.RaceModifiers.Total - RaceDefines.BasicModifiersCount));
                 }
                 else if (cRi % RaceDefines.SeasonRaces == RaceDefines.SeasonRaces - 1)
                 {
@@ -149,8 +149,9 @@ public class TourneyController : Initializable
                         case RaceDefines.RaceModifiers.RandomEngine:
                         case RaceDefines.RaceModifiers.RandomGadget:
                             var validparts = ResourceCache.main.parts.Where(
-                                p => (int)p.boonRarity == Mathf.Min((int)ItemDefines.BoonRarity.legendary, Mathf.FloorToInt(ongoingRace.raceID / RaceDefines.SeasonRaces * RaceDefines.TournamentSeasons+1))
-                                && (p.partType == ItemDefines.PartType.nitro || p.partType == (ongoingRace.modifier == RaceDefines.RaceModifiers.RandomEngine ? ItemDefines.PartType.engine : ItemDefines.PartType.gadget))
+                                p => (int)p.boonRarity == Mathf.Min((int)ItemDefines.BoonRarity.legendary, Mathf.FloorToInt(ongoingRace.raceID / RaceDefines.SeasonRaces * RaceDefines.TournamentSeasons + 1))
+                                && ((ongoingRace.modifier == RaceDefines.RaceModifiers.RandomEngine && (p.partType == ItemDefines.PartType.nitro || p.partType == ItemDefines.PartType.engine))
+                                || (ongoingRace.modifier == RaceDefines.RaceModifiers.RandomEngine && p.partType == ItemDefines.PartType.gadget))
                                 ).ToArray();
 
                             if (validparts.Length > 0)
@@ -217,7 +218,7 @@ public class TourneyController : Initializable
     }
     public float GetPointsForPosition(int position)
     {
-        float mult = ((IsLastRaceInSeason()) ? DifficultyDefines.eliteRaceScoreMultiplier : 1) *DifficultyDefines.raceScoreMultiplier;
+        float mult = ((IsLastRaceInSeason()) ? DifficultyDefines.eliteRaceScoreMultiplier : 1) * DifficultyDefines.raceScoreMultiplier;
         return (leaderboard.Count - position - 1) * mult;
     }
     public float GetScoreForRacer(Racer racer)

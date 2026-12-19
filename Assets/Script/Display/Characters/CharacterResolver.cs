@@ -18,7 +18,6 @@ public class CharacterResolver : MonoBehaviour
         ToggleRenderers();
     }
 
-
     public CharacterSheet activeCharacter;
     public bool alwaysClear = true;
     public bool canScale = false;

@@ -1,7 +1,17 @@
 TODO
-	3... 2... 1...
+	visual
+		3... 2... 1...
+		random parts in logo
 
 	store max speed?
+	store highest level engine, wheel
+		engine used for engie
+		wheel used for biker
+		tank used for speedy
+		num wheels (5 for character)
+		num engines
+		num decals
+		num slots (90% for character)
 
 	descs funny sometimes?
 

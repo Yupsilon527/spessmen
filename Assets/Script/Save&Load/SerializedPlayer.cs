@@ -6,7 +6,7 @@ using Variables;
 [Serializable]
 public class SerializedPlayer : SerializableData<DataItemPlayer>
 {
-    public float gold, bank, chaos;
+    public float gold,  chaos;
     public SerializedPlayerShip car;
     public VariableScopeSerializable scope;
 
@@ -15,7 +15,6 @@ public class SerializedPlayer : SerializableData<DataItemPlayer>
     public SerializedPlayer(DataItemPlayer data) : base(data)
     {
         gold = data.econ.gold.GetValue();
-        bank = data.econ.bank.GetValue();
         chaos = data.score.playerChaos;
         car = new (data.car);
 
@@ -39,7 +38,6 @@ public class SerializedPlayer : SerializableData<DataItemPlayer>
     {
         output.econ.Setup();
         output.econ.gold.SetValue(gold);
-        output.econ.bank.SetValue(bank);
         output.score.playerChaos = chaos;
         scope.Deserialize(output.scope);
 
