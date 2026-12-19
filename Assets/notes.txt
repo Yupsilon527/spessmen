@@ -31,6 +31,8 @@ TEST
 	unlockables
 
 FIX
+	0 gold is "FREE"
+
 	bug >> variables encountered, won etc doubles when loading/saving
 
 

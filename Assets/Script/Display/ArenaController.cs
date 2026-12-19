@@ -39,17 +39,18 @@ public class ArenaController : MonoBehaviour
     public GameObject racerPrefab, opponentPrefab;
     public HashSet<RacerToonTable> racers = new();
     [Header("Toon Distance Delta")]
- [NonSerialized]   public float distanceHalf = 1;
-    [NonSerialized] public float viewportScale = 1;
+    public bool aroundTheBlock = false;
+    [NonSerialized] public float dinstanceBlock, distanceHalf, viewportScale, distanceFactor;
 
-
-    public float distanceFarAway = .5f;
     public float distanceDelta = 100;
-    public float distanceFarAwayDelta = 30;
     public float aheadDelta = .5f;
-    public float closeDelta = .5f;
-    public float minDistance = 12;
+    [Header("Close Up")]
     public float closeDistance = .33f;
+    [Header("Far Away")]
+    public float distanceFarAwayDelta = 30;
+    [Header("Start")]
+    public float startDistance = 12;
+    public float closeDelta = .5f;
     [Header("World Scroll")]
     public float a = 45;
     public float b = 1600;
@@ -67,7 +68,7 @@ public class ArenaController : MonoBehaviour
     }
     private void OnEnable()
     {
-        viewportScale = camera.orthographicSize * camera.aspect * 1.5f;
+        viewportScale = camera.orthographicSize * camera.aspect;
 
         foreach (var racer in racers)
         {
@@ -86,8 +87,9 @@ public class ArenaController : MonoBehaviour
     }
     public void OnNewRaceBegin()
     {
-        distanceHalf = (TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase) * .5f;
-        distanceDelta = 1 / distanceHalf;
+        dinstanceBlock = (TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase);
+        distanceHalf = dinstanceBlock * .5f;
+        distanceFactor = 1 / distanceHalf;
 
         ResetAnimations();
         UpdateRacerPositions();
@@ -96,59 +98,52 @@ public class ArenaController : MonoBehaviour
         foreach (var racer in racers)
             racer.toon?.rivalLabel?.gameObject?.SetActive(racer.racer == TourneyController.main.GetPlayerRival());
     }
-    public void UpdateRacerPositions()
+    public void UpdateRacerPositions()  //TODO
     {
         var playerRacer = GetPlayerToon();
-        float lapDistane = TourneyController.main?.ongoingRace?.lapDistance ?? DifficultyDefines.lapDistanceBase;
-        float closeDistane = lapDistane * closeDistance;
+        float approachDistance = distanceHalf * closeDistance;
+
+
         foreach (var racer in racers)
         {
             float distance = Mathf.Min(RaceDefines.maxDistance, racer.racer.position.distanceTraveled);
-            float relativePosition = Mathf.Min(distance - playerRacer.racer.position.distanceTraveled,RaceDefines.maxSpeed) ;
+            float relativePosition = Mathf.Min(distance - playerRacer.racer.position.distanceTraveled, RaceDefines.maxSpeed);
             if (relativePosition == 0)
             {
                 racer.toon.transform.position *= 0;
                 continue;
             }
-            float fA = relativePosition % lapDistane;
-            if (fA > lapDistane * .5f)
-                fA -= lapDistane;
 
+            float fA = relativePosition;
+            if (aroundTheBlock)
+            {
+                fA %= dinstanceBlock;
+                if (Mathf.Abs(fA) > distanceHalf)
+                    fA = -dinstanceBlock * Mathf.Sign(relativePosition) + fA;
+            }
+            float fB = fA;
 
-            float fB = (fA > lapDistane*.5f ? (fA - lapDistane) : fA ) ;
-            if (fA > closeDistane)
+            if (Mathf.Abs(fB) > approachDistance)
             {
-                fB = (closeDistane * distanceDelta + (fA - closeDistane) * distanceFarAway);
+                fB = (approachDistance * distanceDelta + (Mathf.Abs(fB) - approachDistance) * distanceFarAwayDelta) * Mathf.Sign(fB);
             }
-            else if (fA<-closeDistane)
+            else
             {
-                fB = closeDistane * distanceDelta + (fA + closeDistane) * distanceFarAway;
+                fB *= distanceDelta;
             }
-            if (fA > 0)
+            if (fB > 0)
             {
                 fB *= aheadDelta;
             }
-            if (distance < minDistance)
+            if (distance < startDistance)
             {
-                float distanceDelta = distance / minDistance;
-                fB = closeDelta * distanceDelta + fB * (1 - distanceDelta);
+                float distanceMult = distance / startDistance;
+                fB = fB * (closeDelta * distanceMult + 1 - distanceMult) * distanceFactor;
             }
-                fB *= distanceDelta;
-
-            float m = 9;
-            float dd = distanceDelta * distanceHalf;
-            float df = distanceFarAwayDelta * lapDistane;
-
-            /* if (distance < minDistance)
-             {
-                 float t = Mathf.Clamp01(distance  / minDistance);
-                 float nearStartMultiplier = 1f / (distance * m);
-                 nearStartMultiplier = Mathf.Max(m + nearStartMultiplier / 3, nearStartMultiplier);
-                 float multiplier = Mathf.SmoothStep(nearStartMultiplier, 1f, t);
-
-                 relativePosition *= multiplier;
-             }*/
-            //racer.toon.transform.position = Vector3.right * ((Mathf.Min(Mathf.Abs(1 + relativePosition), lapDistane) / dd + Mathf.Max(Mathf.Abs(relativePosition) - lapDistane, 0) * distanceFarAway / df) * Mathf.Sign(relativePosition));
+            else
+            {
+                fB *= distanceFactor;
+            }
             racer.toon.transform.position = Vector3.right * (fB * viewportScale);
         }
 
@@ -165,10 +160,11 @@ public class ArenaController : MonoBehaviour
             if (TourneyController.main.currentPhase > TourneyController.TourneyPhase.setup && !racer.toon.nextAlertTime.IsRunning() && realSpeed != racer.displaySpeed)
             {
                 float delta = realSpeed - racer.displaySpeed;
-                if (delta != 0) { 
-                racer.Alert(delta.ToString("F1"), delta < 0 ? Color.red : Color.white, "center");
-                racer.displaySpeed = realSpeed;
-            }
+                if (delta != 0)
+                {
+                    racer.Alert(delta.ToString("F1"), delta < 0 ? Color.red : Color.white, "center");
+                    racer.displaySpeed = realSpeed;
+                }
             }
             racer.toon.animator.SetBool("Driving", TourneyController.main.currentPhase >= TourneyController.TourneyPhase.racing && racer.displaySpeed > 0);
 

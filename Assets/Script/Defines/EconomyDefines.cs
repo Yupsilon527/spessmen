@@ -22,9 +22,13 @@ public static class EconomyDefines
     public const float PartPriceBase = 20f;
     public const float partResellPrice = 0.6f;
 
-    public static string FormatGold(float value)
+    public static string FormatGold(float value, bool price = true)
     {
         int playerGoldvalue = Mathf.CeilToInt(value);
-        return playerGoldvalue == 0 ? LanguageController.main.Translate("UI Table", "Free") : playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+        if (price)
+            return playerGoldvalue == 0 ? LanguageController.main.Translate("UI Table", "Free") : playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+        else
+            return playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+
     }
 }

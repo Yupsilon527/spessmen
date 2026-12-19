@@ -60,7 +60,7 @@ public partial class ShopView : ViewBase
         if (playerGold != null && DataItemPlayer.main != null)
         {
             string goldLabel = LanguageController.main.Translate("UI Table", "Gold Label");
-            playerGold.text = goldLabel.Replace("%gold%", EconomyDefines.FormatGold(DataItemPlayer.main.econ.gold.GetValue()));
+            playerGold.text = goldLabel.Replace("%gold%", EconomyDefines.FormatGold(DataItemPlayer.main.econ.gold.GetValue(),false));
         }
 
         if (resetCost != null)

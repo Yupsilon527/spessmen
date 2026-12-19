@@ -373,13 +373,13 @@ public class TourneyController : Initializable
             if (raceWon)
             {
                 var racesLead = PlayerConfig.main.globalScope.GetVariable("items_races_won_with_" + item.scriptable.InternalName);
-                racesLead.SetFloatValue(racesLead.GetFloatValue() + 1);
+                racesLead.Change(Variables.Change.Case.add, + 1);
             }
 
             if (endSeason && canProgress)
             {
                 var seasonsWon = PlayerConfig.main.globalScope.GetVariable("items_seasons_won_with_" + item.scriptable.InternalName);
-                seasonsWon.SetFloatValue(seasonsWon.GetFloatValue() + 1);
+                seasonsWon.Change(Variables.Change.Case.add, +1);
             }
         }
 
@@ -414,6 +414,17 @@ public class TourneyController : Initializable
                 characterCup.SetFloatValue(Mathf.Max(characterCup.GetFloatValue(), cup + 1));
             }
         }
+        StoreGlobalVars();
+    }
+    void StoreGlobalVars()
+    {
+        PlayerConfig.main.globalScope.ChangeVariable("combined_highest_gold", Variables.Change.Case.max,DataItemPlayer.main.scope.GetVariable("player_gold_earned")?.GetFloatValue() ?? 0);
+        PlayerConfig.main.globalScope.ChangeVariable("combined_gold_earned", Variables.Change.Case.max,DataItemPlayer.main.scope.GetVariable("player_gold_earned")?.GetFloatValue() ?? 0);
+        PlayerConfig.main.globalScope.ChangeVariable("combined_gold_spent", Variables.Change.Case.max,DataItemPlayer.main.scope.GetVariable("player_gold_spent")?.GetFloatValue() ?? 0);
+
+        PlayerConfig.main.globalScope.ChangeVariable("combined_rarest_wheel", Variables.Change.Case.max, 1 + (int) DataItemPlayer.main.car.GetRarestPartOfType(ItemDefines.PartType.wheel));
+        PlayerConfig.main.globalScope.ChangeVariable("combined_rarest_engine", Variables.Change.Case.max, 1 + (int) DataItemPlayer.main.car.GetRarestPartOfType(ItemDefines.PartType.engine));
+        PlayerConfig.main.globalScope.ChangeVariable("combined_rarest_nitro", Variables.Change.Case.max, 1 + (int) DataItemPlayer.main.car.GetRarestPartOfType(ItemDefines.PartType.nitro));
     }
     void PickRandomEnvironment()
     {

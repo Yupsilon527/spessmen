@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -194,6 +193,10 @@ public class DataItemShip : DataItemGrid
         return parts.ToArray();
     }
     #endregion
+    public ItemDefines.BoonRarity GetRarestPartOfType(ItemDefines.PartType part)
+    {
+        return parts.Max(p=> p.scriptable.partType == part ? p.scriptable.boonRarity : 0);
+    }
     public DataItemPart[] GetPartsNeighboring(DataItemPart placement)
     {
         HashSet<DataItemPart> parts = new();
