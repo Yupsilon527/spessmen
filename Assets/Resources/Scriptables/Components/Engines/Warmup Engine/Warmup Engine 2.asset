@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Warmup Engine 2
   m_EditorClassIdentifier: 
   InternalName: Warmup Engine 2
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 2
+      check: 4
   grid:
     width: 3
     height: 3
-    cells: 000001010101010101
+    cells: 010101010101010101
   states: []
   properties: []
   relative: []

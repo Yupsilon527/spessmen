@@ -408,10 +408,10 @@ public class TourneyController : Initializable
 
                 int cup = Mathf.FloorToInt(GetCurrentRaceIndex() / (RaceDefines.SeasonRaces * RaceDefines.TournamentSeasons));
                 var playerCup = PlayerConfig.main.globalScope.GetVariable("highest_cup");
-                playerCup.SetFloatValue(Mathf.Max(tournamentsCompleted.GetFloatValue(), cup));
+                playerCup.Change( Variables.Change.Case.max, cup + 1);
 
                 var characterCup = PlayerConfig.main.globalScope.GetVariable("highest_cup_with_" + DataItemPlayer.main.car.scriptable.InternalName);
-                characterCup.SetFloatValue(Mathf.Max(characterCup.GetFloatValue(), cup + 1));
+                characterCup.Change(Variables.Change.Case.max, cup + 1);
             }
         }
         StoreGlobalVars();
@@ -425,6 +425,11 @@ public class TourneyController : Initializable
         PlayerConfig.main.globalScope.ChangeVariable("combined_rarest_wheel", Variables.Change.Case.max, 1 + (int) DataItemPlayer.main.car.GetRarestPartOfType(ItemDefines.PartType.wheel));
         PlayerConfig.main.globalScope.ChangeVariable("combined_rarest_engine", Variables.Change.Case.max, 1 + (int) DataItemPlayer.main.car.GetRarestPartOfType(ItemDefines.PartType.engine));
         PlayerConfig.main.globalScope.ChangeVariable("combined_rarest_nitro", Variables.Change.Case.max, 1 + (int) DataItemPlayer.main.car.GetRarestPartOfType(ItemDefines.PartType.nitro));
+    
+    if (ViewManager.Instance?.tutorial?.HasCompletedTutorial() ?? false)
+        {
+            PlayerConfig.main.globalScope.ChangeVariable("tutorial_completed", Variables.Change.Case.max, 1);
+        }
     }
     void PickRandomEnvironment()
     {

@@ -4571,23 +4571,23 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6477342639533918858}
-    - target: {fileID: 4342900470207226159, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
+    - target: {fileID: 3969998246350018617, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4342900470207226159, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
+    - target: {fileID: 3969998246350018617, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4342900470207226159, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
+    - target: {fileID: 3969998246350018617, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4342900470207226159, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
+    - target: {fileID: 3969998246350018617, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4342900470207226159, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
+    - target: {fileID: 3969998246350018617, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
@@ -4669,18 +4669,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4352299079448029194, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4886536701186790070, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
-      propertyPath: m_ChildAlignment
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4886536701186790070, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
-      propertyPath: m_ChildForceExpandHeight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5426693410715462035, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}
-      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5546640197395294874, guid: 440254ec6c806f04594bda6519b32ee8, type: 3}

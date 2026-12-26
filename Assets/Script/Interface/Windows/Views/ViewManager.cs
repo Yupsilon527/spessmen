@@ -7,6 +7,8 @@ public class ViewManager : WindowManager
 
     public RaceView race;
     public ShopView shop;
+    public TutorialController tutorial;
+
     public GameObject settingsMenu;
     public GameObject confirmExitMenu;
     public GameObject tutorialPrefab;
@@ -25,7 +27,8 @@ public class ViewManager : WindowManager
     }
     public void InitTutorial()
     {
-        Instantiate(tutorialPrefab, transform);
+    GameObject tutorialParent =    Instantiate(tutorialPrefab, transform);
+        tutorial = tutorialParent.GetComponentInChildren< TutorialController>();
     }
     public void ChangeView(Views view)
     {

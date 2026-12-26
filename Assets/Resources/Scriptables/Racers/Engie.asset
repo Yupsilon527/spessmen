@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Engie
   m_EditorClassIdentifier: 
   InternalName: Engie
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: combined_rarest_engine
+      value: 4
+      check: 4
   grid:
     width: 10
     height: 10
@@ -32,6 +36,7 @@ MonoBehaviour:
     value: -0.4
     IncreasePerLevel: 0
   relative: []
+  tutorialCharacter: 0
   baseColor: {r: 0.6981132, g: 0.6981132, b: 0.6981132, a: 1}
   portrait: {fileID: 6943535168657398750, guid: acaefdbfcef4ed14cb4df49d3636a4d6, type: 3}
   blueprint: {fileID: 21300000, guid: 9ab8d6daa453cb04d8ac050ffd4382d6, type: 3}

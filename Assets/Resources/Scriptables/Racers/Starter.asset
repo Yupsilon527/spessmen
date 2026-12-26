@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Starter
   m_EditorClassIdentifier: 
   InternalName: Starter
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: seasons_completed
+      value: 1
+      check: 4
   grid:
     width: 10
     height: 10
@@ -26,6 +30,7 @@ MonoBehaviour:
     value: 1
     IncreasePerLevel: 0
   relative: []
+  tutorialCharacter: 0
   baseColor: {r: 1, g: 0.9232669, b: 0, a: 1}
   portrait: {fileID: 6943535168657398750, guid: a351010e822a3e9409c565db4d06f66f, type: 3}
   blueprint: {fileID: 21300000, guid: 28248b118d6092b479a8dc1696b5e1db, type: 3}

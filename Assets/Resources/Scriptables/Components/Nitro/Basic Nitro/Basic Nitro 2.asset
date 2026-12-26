@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Basic Nitro 2
   m_EditorClassIdentifier: 
   InternalName: Basic Nitro 2
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
     conditions: []
   grid:
     width: 3
     height: 3
-    cells: 000101010101000101
+    cells: 010100000100000101
   states: []
   properties: []
   relative: []

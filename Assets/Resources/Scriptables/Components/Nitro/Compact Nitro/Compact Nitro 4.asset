@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Compact Nitro 4
   m_EditorClassIdentifier: 
   InternalName: Compact Nitro 4
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
     conditions: []

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Engine Remote
   m_EditorClassIdentifier: 
   InternalName: Engine Remote
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
     conditions:

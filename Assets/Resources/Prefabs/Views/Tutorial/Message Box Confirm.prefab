@@ -204,19 +204,19 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4382798409916306880}
-  m_LocalRotation: {x: 0, y: 0, z: 0.008726558, w: 0.999962}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1225727856092889325}
-  m_Father: {fileID: 1390763727024674357}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1}
+  m_Father: {fileID: 4992669974720580886}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 35}
+  m_AnchoredPosition: {x: 0, y: 6}
   m_SizeDelta: {x: -24, y: 60}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &785204423874663562
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -238,14 +238,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.77254903, g: 0.3661631, b: 0.28627452, a: 1}
+  m_Color: {r: 0.77254903, g: 0.7521621, b: 0.28627452, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1011973585, guid: a4f19987d589f634abc5b4fd42a84ad0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fc07a1eab53d5f44e9a7482c7b7fc68e, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -418,14 +418,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5524802581019719074, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: -79.186
-      objectReference: {fileID: 0}
-    - target: {fileID: 5524802581019719074, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 28.128
-      objectReference: {fileID: 0}
     - target: {fileID: 5908981343183240464, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
       propertyPath: m_Name
       value: Message Box Confirm
@@ -434,7 +426,7 @@ PrefabInstance:
     - {fileID: 2795727218126370987, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 1921190353258425985, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 5524802581019719074, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6089044574959984910}
     m_AddedComponents: []
@@ -450,8 +442,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 584fc791dfcbeda438b14fac878a466d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &1390763727024674357 stripped
+--- !u!224 &4992669974720580886 stripped
 RectTransform:
-  m_CorrespondingSourceObject: {fileID: 1921190353258425985, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5524802581019719074, guid: 21b20c8de40be5b499a83ffbd03f4400, type: 3}
   m_PrefabInstance: {fileID: 713130387948042420}
   m_PrefabAsset: {fileID: 0}

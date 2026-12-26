@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Oil Can 2
   m_EditorClassIdentifier: 
   InternalName: Oil Can 2
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 1
+      check: 4
   grid:
     width: 3
     height: 2
-    cells: 010101010100
+    cells: 000100010101
   states: []
   properties: []
   relative: []

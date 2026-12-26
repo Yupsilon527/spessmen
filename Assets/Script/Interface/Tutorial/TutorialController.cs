@@ -28,18 +28,23 @@ public class TutorialController : MonoBehaviour
     {
         NextStep();
     }
+    public bool HasCompletedTutorial()
+    {
+        return currentStep < steps.Count;
+    }
     void NextStep()
     {
-        if (currentStep < steps.Count)
+        if (HasCompletedTutorial())
         {
             Cleanup();
             step?.Cleanup(this);
             currentStep++;
-            if (currentStep < steps.Count)
+            if (HasCompletedTutorial())
             {
                 step?.Setup(this);
             }
-            else { Hide(); }
+            else { 
+                Hide(); }
         }
         else { Hide(); }
     }

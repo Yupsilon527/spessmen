@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Clicker
   m_EditorClassIdentifier: 
   InternalName: Clicker
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 2
+      check: 4
   grid:
     width: 3
     height: 3

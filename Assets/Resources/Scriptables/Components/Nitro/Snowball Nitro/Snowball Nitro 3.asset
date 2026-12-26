@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Snowball Nitro 3
   m_EditorClassIdentifier: 
   InternalName: Snowball Nitro 3
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 2
+      check: 4
   grid:
     width: 3
     height: 3
-    cells: 000101010101000101
+    cells: 010101010101000101
   states: []
   properties: []
   relative: []

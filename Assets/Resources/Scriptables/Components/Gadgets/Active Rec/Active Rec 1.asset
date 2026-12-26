@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Active Rec 1
   m_EditorClassIdentifier: 
   InternalName: Active Rec 1
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 2
+      check: 4
   grid:
     width: 2
     height: 2

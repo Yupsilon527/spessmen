@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Snowball Engine 2
   m_EditorClassIdentifier: 
   InternalName: Snowball Engine 2
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 1
+      check: 4
   grid:
     width: 4
     height: 3
-    cells: 000101000101010101000001
+    cells: 010101010101010101000001
   states: []
   properties: []
   relative: []

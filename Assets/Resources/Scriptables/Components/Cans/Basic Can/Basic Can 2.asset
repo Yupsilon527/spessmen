@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Basic Can 2
   m_EditorClassIdentifier: 
   InternalName: Basic Can 2
+  announcesUnlock: 0
+  condition:
+    lockedByDefault: 0
+    conditions: []
   grid:
     width: 3
     height: 2
@@ -44,4 +48,3 @@ MonoBehaviour:
   weightMultiplier: 0.66
   unique: 0
   rotating: 1
-  lockedForSomeReason: 0

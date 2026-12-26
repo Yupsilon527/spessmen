@@ -67,6 +67,7 @@ public class PlayerConfig : Initializable
         else { 
         PlayerPrefs.SetInt(saveKey, 0);
     }
+        Inspect("Global Scope:<br>"+globalScope.OutputDebugData());
     }
     public bool HasRun()
     {

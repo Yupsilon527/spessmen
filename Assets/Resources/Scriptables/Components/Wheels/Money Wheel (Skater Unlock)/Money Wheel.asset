@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Money Wheel
   m_EditorClassIdentifier: 
   InternalName: Money Wheel
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
     conditions:

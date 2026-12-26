@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Gas Tank 2
   m_EditorClassIdentifier: 
   InternalName: Gas Tank 2
+  announcesUnlock: 0
+  condition:
+    lockedByDefault: 0
+    conditions: []
   grid:
     width: 2
     height: 3
@@ -34,4 +38,4 @@ MonoBehaviour:
   priceMultiplier: 0.87
   weightMultiplier: 2
   unique: 0
-  lockedForSomeReason: 0
+  rotating: 1

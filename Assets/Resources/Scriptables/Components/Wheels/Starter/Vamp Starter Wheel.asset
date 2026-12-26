@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Vamp Starter Wheel
   m_EditorClassIdentifier: 
   InternalName: Vamp Starter Wheel
+  announcesUnlock: 0
   condition:
     lockedByDefault: 1
     conditions: []

@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Roadside Tank 2
   m_EditorClassIdentifier: 
   InternalName: Roadside Tank 2
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 2
+      check: 4
   grid:
     width: 2
     height: 2

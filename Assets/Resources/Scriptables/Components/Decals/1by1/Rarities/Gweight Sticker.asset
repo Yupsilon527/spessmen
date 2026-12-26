@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Gweight Sticker
   m_EditorClassIdentifier: 
   InternalName: Gweight Sticker
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
     conditions: []
@@ -32,7 +33,7 @@ MonoBehaviour:
   boonRarity: 1
   partType: 6
   attach: 0
-  priceMultiplier: 0.16
+  priceMultiplier: 0
   weightMultiplier: 1.5
   unique: 0
   rotating: 1

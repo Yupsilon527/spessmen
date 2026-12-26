@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Large Engine 1
   m_EditorClassIdentifier: 
   InternalName: Large Engine 1
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 1
+      check: 4
   grid:
     width: 4
     height: 3
-    cells: 000101010101010101010100
+    cells: 010101010101010101010100
   states: []
   properties: []
   relative: []

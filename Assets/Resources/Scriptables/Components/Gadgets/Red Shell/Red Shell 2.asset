@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Red Shell 2
   m_EditorClassIdentifier: 
   InternalName: Red Shell 2
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: tutorial_completed
+      value: 1
+      check: 4
   grid:
     width: 3
     height: 2

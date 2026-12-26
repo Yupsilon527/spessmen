@@ -222,12 +222,15 @@ namespace Variables
             return true;
         }
         #endregion
-        public void OutputDebugData()
+        public string OutputDebugData()
         {
+            string output = "";
             foreach (var kvp in scope)
             {
-                Debug.Log($"Variable ({kvp.Key}) at {kvp.Value.GetFloatValue()}");
+                if (output.Length > 0) output += "<br>";
+                output += $"Variable ({kvp.Key}) at {kvp.Value.GetFloatValue()}";
             }
+            return output;
         }
         public void ClearVars()
         {

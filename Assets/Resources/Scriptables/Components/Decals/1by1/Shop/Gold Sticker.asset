@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Gold Sticker
   m_EditorClassIdentifier: 
   InternalName: Gold Sticker
+  announcesUnlock: 0
+  condition:
+    lockedByDefault: 0
+    conditions: []
   grid:
     width: 1
     height: 1
@@ -32,4 +36,4 @@ MonoBehaviour:
   priceMultiplier: 0.25
   weightMultiplier: 0.8
   unique: 0
-  lockedForSomeReason: 0
+  rotating: 1

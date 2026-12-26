@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: Large Tank 2
   m_EditorClassIdentifier: 
   InternalName: Large Tank 2
+  announcesUnlock: 0
+  condition:
+    lockedByDefault: 0
+    conditions:
+    - variableName: highest_cup
+      value: 1
+      check: 4
   grid:
     width: 3
     height: 4
@@ -34,4 +41,4 @@ MonoBehaviour:
   priceMultiplier: 0.75
   weightMultiplier: 1.8
   unique: 0
-  lockedForSomeReason: 0
+  rotating: 1

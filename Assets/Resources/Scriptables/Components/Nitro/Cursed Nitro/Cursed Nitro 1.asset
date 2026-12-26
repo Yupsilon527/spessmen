@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Cursed Nitro 1
   m_EditorClassIdentifier: 
   InternalName: Cursed Nitro 1
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 1
+      check: 4
   grid:
     width: 2
     height: 3

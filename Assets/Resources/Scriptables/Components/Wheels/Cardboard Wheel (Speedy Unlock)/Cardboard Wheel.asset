@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Cardboard Wheel
   m_EditorClassIdentifier: 
   InternalName: Cardboard Wheel
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
     conditions:

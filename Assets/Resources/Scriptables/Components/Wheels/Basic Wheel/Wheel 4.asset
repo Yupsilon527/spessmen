@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wheel 4
   m_EditorClassIdentifier: 
   InternalName: Wheel 4
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
     conditions: []

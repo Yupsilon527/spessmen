@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Basic Can 1
   m_EditorClassIdentifier: 
   InternalName: Basic Can 1
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
     conditions: []

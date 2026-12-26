@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Biker
   m_EditorClassIdentifier: 
   InternalName: Biker
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: combined_rarest_wheel
+      value: 4
+      check: 4
   grid:
     width: 10
     height: 10
@@ -32,6 +36,7 @@ MonoBehaviour:
     value: 1
     IncreasePerLevel: 0
   relative: []
+  tutorialCharacter: 0
   baseColor: {r: 1, g: 0.51257855, b: 0.97693735, a: 1}
   portrait: {fileID: 6943535168657398750, guid: b6ea1be753116c245be45c86a337a74b, type: 3}
   blueprint: {fileID: 21300000, guid: ec9d64610fb26864ea27568e4cc9ddd0, type: 3}

@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Grapple 2
   m_EditorClassIdentifier: 
   InternalName: Grapple 2
+  announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: highest_cup
+      value: 1
+      check: 4
   grid:
     width: 3
     height: 2

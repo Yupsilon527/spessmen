@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Vampire
   m_EditorClassIdentifier: 
   InternalName: Vampire
+  announcesUnlock: 1
   condition:
     lockedByDefault: 0
     conditions:
-    - variableName: seasons_completed
-      value: 1
+    - variableName: highest_cup
+      value: 3
       check: 4
   grid:
     width: 10
@@ -35,9 +36,10 @@ MonoBehaviour:
     value: -1
     IncreasePerLevel: 0
   relative: []
-  baseColor: {r: 1, g: 0.7071954, b: 0, a: 1}
+  tutorialCharacter: 0
+  baseColor: {r: 0.78616345, g: 0.18115063, b: 0, a: 1}
   portrait: {fileID: 6943535168657398750, guid: 5f308dcab9ad04a429c641268ffc7d51, type: 3}
-  blueprint: {fileID: 21300000, guid: 256e0a718ccbc63488729a0307b2a914, type: 3}
+  blueprint: {fileID: 21300000, guid: 882b0007cd37260418b614bd911615e4, type: 3}
   prefab: {fileID: 981279437659273271, guid: ce69cf7808c3dba42af0bc808b8913b3, type: 3}
   startingGold: 10
   startingParts:
