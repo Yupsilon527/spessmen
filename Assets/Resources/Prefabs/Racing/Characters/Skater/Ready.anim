@@ -35,7 +35,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 186.893}
+        value: {x: 0, y: 0, z: 202.276}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -51,7 +51,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: -17.202}
+        value: {x: 0, y: 0, z: -38.597}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -67,7 +67,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 103.577}
+        value: {x: 0, y: 0, z: 110.533}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -913,7 +913,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 186.893
+        value: 202.276
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1039,7 +1039,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: -17.202
+        value: -38.597
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -1102,7 +1102,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 103.577
+        value: 110.533
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -2422,7 +2422,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: torso 1/leg r/leg 2
+    path: torso 1/leg r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2434,7 +2434,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: torso 1/leg r/leg 2
+    path: torso 1/leg r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2446,7 +2446,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: torso 1/leg r/leg 2
+    path: torso 1/leg r
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2493,8 +2493,8 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: torso 1/leg r/leg 2/foot 1
+    attribute: m_LocalEulerAngles.z
+    path: torso 1/leg r/leg 2
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2506,7 +2506,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: torso 1/leg r/leg 2/foot 1
+    path: torso 1/leg r/leg 2
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2517,8 +2517,8 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: torso 1/leg r/leg 2/foot 1
+    attribute: m_LocalEulerAngles.x
+    path: torso 1/leg r/leg 2
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2637,8 +2637,8 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.x
-    path: torso 1/leg r
+    attribute: m_LocalEulerAngles.z
+    path: torso 1/torso 2/chest/arm R/arm 2/arm 3/arm 4/rm 5/Hand
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2650,7 +2650,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: torso 1/leg r
+    path: torso 1/torso 2/chest/arm R/arm 2/arm 3/arm 4/rm 5/Hand
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -2661,8 +2661,8 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_LocalEulerAngles.z
-    path: torso 1/leg r
+    attribute: m_LocalEulerAngles.x
+    path: torso 1/torso 2/chest/arm R/arm 2/arm 3/arm 4/rm 5/Hand
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -3106,7 +3106,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: torso 1/torso 2/chest/arm R/arm 2/arm 3/arm 4/rm 5/Hand
+    path: torso 1/leg r/leg 2/foot 1
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -3118,7 +3118,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: torso 1/torso 2/chest/arm R/arm 2/arm 3/arm 4/rm 5/Hand
+    path: torso 1/leg r/leg 2/foot 1
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -3130,7 +3130,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: torso 1/torso 2/chest/arm R/arm 2/arm 3/arm 4/rm 5/Hand
+    path: torso 1/leg r/leg 2/foot 1
     classID: 4
     script: {fileID: 0}
     flags: 0
