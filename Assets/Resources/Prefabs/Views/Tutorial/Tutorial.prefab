@@ -51,7 +51,7 @@ MonoBehaviour:
   blocked: 1
   borders: 0
   blockedRect: {fileID: 3509509764859985634}
-  message: ZXC
+  message: Drag Comps
   messageRect: {fileID: 1981525594763977560}
 --- !u!1 &1240171586864311239
 GameObject:
@@ -105,7 +105,7 @@ MonoBehaviour:
   borders: -20
   blockedRect: {fileID: 2621921003104867235}
   refit: 1
-  message: That's all there is to it!
+  message: Finale
 --- !u!1 &1685405310770976260
 GameObject:
   m_ObjectHideFlags: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
   blocked: 0
   borders: 0
   blockedRect: {fileID: 5023203277866941679}
-  message: Sit back and relax
+  message: Race ongoing
   messageRect: {fileID: 5023203277866941679}
   comparephase: 4
 --- !u!1 &2485458258023624314
@@ -246,7 +246,7 @@ MonoBehaviour:
   blocked: 1
   borders: 0
   blockedRect: {fileID: 2340519038855902579}
-  message: Cool you made it!
+  message: You made it
   messageRect: {fileID: 1634455807520291787}
   comparephase: 1
 --- !u!1 &3769737527014037020
@@ -437,7 +437,7 @@ MonoBehaviour:
   blocked: 1
   borders: 0
   blockedRect: {fileID: 3068780082896396196}
-  message: asdfgh
+  message: Start Race
   messageRect: {fileID: 1981525594763977560}
   comparephase: 2
 --- !u!1 &7467354170699089647
@@ -561,7 +561,7 @@ MonoBehaviour:
   blocked: 1
   borders: 0
   blockedRect: {fileID: 4569718283934134242}
-  message: Buy something!
+  message: Shop tutorial
   messageRect: {fileID: 1460390532682982483}
 --- !u!1 &9138351119285960866
 GameObject:

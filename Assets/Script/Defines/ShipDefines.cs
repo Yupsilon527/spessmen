@@ -65,6 +65,7 @@ public static class ShipDefines
         OnSold = 15,
         OnDestroyed = 16,
         OnRaceFinish = 17,
+        OnLucky = 18,
     }
     public enum PartCondition
     {
@@ -172,7 +173,7 @@ public static class ShipDefines
             case ScaleType.Random:
                 return reverse ? (1- Random.value) : Random.value;
             case ScaleType.Lucky:
-                float luckCoefficient = ItemDefines.LuckNumber(DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.luck_bonus));
+                float luckCoefficient = racer.id == 0 ?  ItemDefines.LuckNumber(DataItemPlayer.main.GetPropertySpeculative(ModifierDefines.Property.luck_bonus)) : 1;
                 float ranVal = 1f - Mathf.Pow(1f - Random.value, luckCoefficient);
                 return reverse ? (1- ranVal) : ranVal;
             default:
@@ -190,7 +191,7 @@ public static class ShipDefines
                 float ranVal = 1f - Mathf.Pow(1f - Random.value, luckCoefficient);
                 if( ranVal < conditionCheck)
                 {
-                    ArenaController.main.GetToonForRacer(racer).Alert(LanguageController.main.Translate("UI Table", "Lucky"), Color.green, "center");
+                    racer.ListenToEvent(PartEvent.OnLucky);
                     return true;
                 }
                 return false;

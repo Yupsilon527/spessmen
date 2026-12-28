@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2dc743be2fcdcfd40b3680e36dc880ce
+    m_Address: Assets/Tutorial Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 874850baf36065940894688fbb5d2937
     m_Address: Assets/Abilities Shared Data.asset
     m_ReadOnly: 1

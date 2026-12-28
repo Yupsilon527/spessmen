@@ -70,6 +70,8 @@ public class Racer
     {
         abilities.ListenToEvent(evt);
         modifiers.ListenToEvent(evt);
+        if (evt == ShipDefines.PartEvent.OnLucky)
+            ArenaController.main.GetToonForRacer(this).Alert(LanguageController.main.Translate("UI Table", "Lucky"), Color.green, "center");
     }
     #region States and Properties
     public virtual bool GetState(ModifierDefines.State State)

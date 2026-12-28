@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tutorial_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 2dc743be2fcdcfd40b3680e36dc880ce, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1539620900864
+    m_Localized: Fairy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539826421760
+    m_Localized: Welcome!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539830616064
+    m_Localized: Short Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539830616065
+    m_Localized: Drag Comps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539839004672
+    m_Localized: Start Race
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

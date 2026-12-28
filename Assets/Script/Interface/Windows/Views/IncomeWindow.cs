@@ -18,13 +18,13 @@ public class IncomeWindow : MonoBehaviour
 
             float interest = DataItemPlayer.main.scope.GetVariable("gold_interest")?.GetFloatValue() ?? 0;
 
-            string completionLabel = LanguageController.main.Translate("Leaderboard","raceIncome").Replace("%value%", EconomyDefines.FormatGold(bi,false));
-            string positionLabel = LanguageController.main.Translate("Leaderboard", "performanceIncome").Replace("%value%", EconomyDefines.FormatGold(pi, false));
+            string completionLabel = LanguageController.main.Translate("Leaderboard","raceIncome").Replace("%value%", EconomyDefines.FormatGold(bi, EconomyDefines.PriceType.award));
+            string positionLabel = LanguageController.main.Translate("Leaderboard", "performanceIncome").Replace("%value%", EconomyDefines.FormatGold(pi, EconomyDefines.PriceType.award));
 
             baseIncome.text = $"{completionLabel}<br>{positionLabel}";
 
             if (interest > 0)
-                bonusIncome.text = LanguageController.main.Translate("Leaderboard", "interestIncome").Replace("%value%", EconomyDefines.FormatGold(interest, false));
+                bonusIncome.text = LanguageController.main.Translate("Leaderboard", "interestIncome").Replace("%value%", EconomyDefines.FormatGold(interest, EconomyDefines.PriceType.award));
             else
                 bonusIncome.text = "";
 
@@ -34,14 +34,14 @@ public class IncomeWindow : MonoBehaviour
             if (performance > 0)
             {
                 if (bonusIncome.text.Length > 0) bonusIncome.text += "<br>";
-                bonusIncome.text += LanguageController.main.Translate("Leaderboard", "rivalIncome").Replace("%value%", EconomyDefines.FormatGold(performance, false)) ;
+                bonusIncome.text += LanguageController.main.Translate("Leaderboard", "rivalIncome").Replace("%value%", EconomyDefines.FormatGold(performance, EconomyDefines.PriceType.award)) ;
             }
             else
                 bonusIncome.text += "";
 
             float total = bi + pi + interest + performance;
-            totalIncome.text = LanguageController.main.Translate("Leaderboard", "cashOutTotal").Replace("%value%", EconomyDefines.FormatGold(total, false));
-            totalGold.text = LanguageController.main.Translate("UI Table", "Gold Label").Replace("%gold%", EconomyDefines.FormatGold(DataItemPlayer.main.econ.gold.GetValue() + total, false));
+            totalIncome.text = LanguageController.main.Translate("Leaderboard", "cashOutTotal").Replace("%value%", EconomyDefines.FormatGold(total, EconomyDefines.PriceType.award));
+            totalGold.text = LanguageController.main.Translate("UI Table", "Gold Label").Replace("%gold%", EconomyDefines.FormatGold(DataItemPlayer.main.econ.gold.GetValue() + total, EconomyDefines.PriceType.award));
         }
     }
 }

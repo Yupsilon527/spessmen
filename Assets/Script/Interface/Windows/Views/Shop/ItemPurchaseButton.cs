@@ -70,7 +70,7 @@ public class ItemPurchaseButton : PartButtonBase, IPointerEnterHandler
     {
         if (purchaseData != null)
         {
-            string goldCost = purchaseData.purchaseCost == 0 ? LanguageController.main.Translate("UI Table", "Cost Free") : EconomyDefines.FormatGold(purchaseData.purchaseCost);
+            string goldCost = EconomyDefines.FormatGold(purchaseData.purchaseCost, EconomyDefines.PriceType.price);
             if (priceLabel != null) priceLabel.text = goldCost;
         }
         else

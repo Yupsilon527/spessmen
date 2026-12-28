@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50feaa6fd275bc4e8f4a3669e1830a3, type: 3}
+  m_Name: Hard Parts
+  m_EditorClassIdentifier: 
+  InternalName: Hard Parts
+  announcesUnlock: 1
+  condition:
+    lockedByDefault: 0
+    conditions:
+    - variableName: highest_cup
+      value: 2
+      check: 4
+  icon: {fileID: -83140088, guid: fdad8a19d1623164c927e59bc5c4736a, type: 3}

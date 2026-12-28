@@ -36,7 +36,7 @@ public class PartTooltip : PartCompBase
 
         if (value != null)
         {
-            value.text = EconomyDefines.FormatGold( Mathf.Ceil(part.scriptable.GetBasePrice() * (justPurchase ? 1 : EconomyDefines.partResellPrice)));
+            value.text = EconomyDefines.FormatGold( Mathf.Ceil(part.scriptable.GetBasePrice() * (justPurchase ? 1 : EconomyDefines.partResellPrice)), EconomyDefines.PriceType.sell);
         }
         if (toggleActive)
             gameObject.SetActive(true);

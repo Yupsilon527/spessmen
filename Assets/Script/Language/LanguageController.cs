@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 public class LanguageController : Initializable
 {
-    public static readonly string[] TableNames = { "Environments", "Leaderboard", "UI Table" , "Abilities", "Modifiers", "Racers", "Parts" };
+    public static readonly string[] TableNames = { "Environments", "Leaderboard", "UI Table" , "Abilities", "Modifiers", "Racers", "Parts", "Tutorial" };
     public static LanguageController main;
     protected override void Initialize()
     {

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Tutorial Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Tutorial
+  m_TableCollectionNameGuidString: 2dc743be2fcdcfd40b3680e36dc880ce
+  m_Entries:
+  - m_Id: 1539620900864
+    m_Key: Fairy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539826421760
+    m_Key: Weclome Message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539830616064
+    m_Key: Short Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539830616065
+    m_Key: Drag Comps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1539839004672
+    m_Key: Start Race
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2296114075981054018
+  references:
+    version: 2
+    RefIds:
+    - rid: 2296114075981054018
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798461714382

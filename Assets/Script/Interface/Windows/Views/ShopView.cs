@@ -60,7 +60,7 @@ public partial class ShopView : ViewBase
         if (playerGold != null && DataItemPlayer.main != null)
         {
             string goldLabel = LanguageController.main.Translate("UI Table", "Gold Label");
-            playerGold.text = goldLabel.Replace("%gold%", EconomyDefines.FormatGold(DataItemPlayer.main.econ.gold.GetValue(),false));
+            playerGold.text = goldLabel.Replace("%gold%", EconomyDefines.FormatGold(DataItemPlayer.main.econ.gold.GetValue(), EconomyDefines.PriceType.bank));
         }
 
         if (resetCost != null)
@@ -73,7 +73,7 @@ public partial class ShopView : ViewBase
             }
             else
             {
-                resetCost.text = EconomyDefines.FormatGold(resetPrice);
+                resetCost.text = EconomyDefines.FormatGold(resetPrice, EconomyDefines.PriceType.price);
             }
         }
 

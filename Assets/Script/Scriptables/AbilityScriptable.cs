@@ -33,8 +33,10 @@ public class AbilityScriptable
              actions = actions.Select ( a=> new AbilityData.AbilityListener() {  
                  effectSource = a.effectSource, 
                  effectTarget = a.effectTarget,  
-                 action = (Racer caster, Racer target, Ability source, float mult, int reps) => {  
-                     a.AffectRacer(caster, target, source, mult, reps); 
+                 action = (Racer caster, Racer target, Ability source, float mult, int reps) => {
+                     if (caster.id == 0)
+                         a.ActivateOnPlayer(DataItemPlayer.main);
+                     a.ActivateOnRacer(caster, target, source, mult, reps); 
                  }
              } ).ToArray(),
         };

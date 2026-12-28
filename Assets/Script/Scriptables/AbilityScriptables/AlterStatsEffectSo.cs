@@ -1,12 +1,11 @@
 ﻿using UnityEngine;
-
 [CreateAssetMenu(fileName = "Alteration", menuName = "Abilities/Effects/Alter Stats")]
 public class AlterStatsEffectSo : BaseEffectSo
 {
     public PlayerStatsAlteration alteration;
-    public override bool AffectRacer(Racer c, Racer t, Ability s, float m, int r)
+    public override bool ActivateOnRacer(Racer c, Racer t, Ability s, float m, int r)
     {
-        bool _ = base.AffectRacer(c, t, s, m, r);
+        bool _ = base.ActivateOnRacer(c, t, s, m, r);
         if (_ && s != null)
         {
             alteration.GiveToPlayer(c, t, s, m, r);

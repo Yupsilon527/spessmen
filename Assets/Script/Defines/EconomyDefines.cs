@@ -22,13 +22,24 @@ public static class EconomyDefines
     public const float PartPriceBase = 20f;
     public const float partResellPrice = 0.6f;
 
-    public static string FormatGold(float value, bool price = true)
+    public enum PriceType
+    {
+        price,
+        sell,
+        award,
+        bank
+    }
+    public static string FormatGold(float value, PriceType price)
     {
         int playerGoldvalue = Mathf.CeilToInt(value);
-        if (price)
-            return playerGoldvalue == 0 ? LanguageController.main.Translate("UI Table", "Free") : playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
-        else
-            return playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+     
+        switch (price)
+        {
+            case PriceType.price:
+                return playerGoldvalue == 0 ? LanguageController.main.Translate("UI Table", "Free") : playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+            default:
+                return playerGoldvalue < 100 ? (playerGoldvalue.ToString("F0") + LanguageController.main.Translate("UI Table", "Cent unit")) : ((playerGoldvalue * .01f).ToString("F2") + LanguageController.main.Translate("UI Table", "Dollar unit"));
+        }
 
     }
 }

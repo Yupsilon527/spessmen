@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-[CreateAssetMenu(fileName = "Player Effect", menuName = "Abilities/Effects/Player Effect")]
+[CreateAssetMenu(fileName = "Player Resource", menuName = "Abilities/Effects/Player Resource")]
 public class PlayerEffectSo : BaseEffectSo
 {
     public enum PlayerEffectType
@@ -11,7 +11,7 @@ public class PlayerEffectSo : BaseEffectSo
     public PlayerEffectType effectType;
     public float effectAmount;
 
-    public override bool AffectPlayer(DataItemPlayer player)
+    public override bool ActivateOnPlayer(DataItemPlayer player)
     {
         switch (effectType)
         {
@@ -22,6 +22,6 @@ public class PlayerEffectSo : BaseEffectSo
                 player.econ.freerolls.GiveValue(effectAmount);
                 break;
         }
-        return base.AffectPlayer(player);
+        return base.ActivateOnPlayer(player);
     }
 }

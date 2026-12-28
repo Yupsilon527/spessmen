@@ -54,29 +54,28 @@ public class DataItemPlayer : Initializable
     }
     public void TriggerEventOutOfRace(ShipDefines.PartEvent evt, bool includeStash)
     {
-        var racer = TourneyController.main.GetPlayerRacer();
-        OutOfRaceEvent(evt, racer, car.parts);
+        OutOfRaceEvent(evt,  car.parts);
         if (includeStash)
         {
-            OutOfRaceEvent(evt, racer, car.stash );
+            OutOfRaceEvent(evt,  car.stash );
         }
     }
-    public void OutOfRaceEvent(ShipDefines.PartEvent evt, Racer racer,  DataItemPart part)
+    public void OutOfRaceEvent(ShipDefines.PartEvent evt, DataItemPart part)
     {
             foreach (var a in part.scriptable.abilities)
             {
                 if (a.function != evt) continue;
                 foreach (var e in a.actions)
                 {
-                    e.AffectRacer(racer, racer, null, 1, 1);
+                    e.ActivateOnPlayer(this);
                 }
             }
         }
-    void OutOfRaceEvent(ShipDefines.PartEvent evt, Racer racer, IEnumerable< DataItemPart> parts)
+    void OutOfRaceEvent(ShipDefines.PartEvent evt,  IEnumerable< DataItemPart> parts)
     {
         foreach (var part in parts)
         {
-            OutOfRaceEvent(evt, racer, part);
+            OutOfRaceEvent(evt,  part);
         }
     }
 }

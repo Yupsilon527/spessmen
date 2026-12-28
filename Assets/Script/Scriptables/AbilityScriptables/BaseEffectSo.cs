@@ -9,12 +9,12 @@ public abstract class BaseEffectSo : ScriptableObject
     {
         return target != null && ShipDefines.RacerMeetsCondition(target, condition, conditionCheck);
     }
-    public virtual bool AffectRacer(Racer c, Racer t, Ability s, float m, int r)
+    public virtual bool ActivateOnRacer(Racer c, Racer t, Ability s, float m, int r)
     {
         return (m != 0 && CanAffectRacer(t) && (c == t || !t.GetState(ModifierDefines.State.AbilityImmune)));
 
     }
-    public virtual bool AffectPlayer(DataItemPlayer player)
+    public virtual bool ActivateOnPlayer(DataItemPlayer player)
     {
         return false;
     }

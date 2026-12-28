@@ -1,0 +1,14 @@
+Key,Id,English(en)
+Fairy,,Hilfa
+Weclome Message,,"Welcome to Downhill Derby!<br>I’m Hilfa, here to explain you the basics!"
+Short Desc,,"In Downhill Derby, you build your car and watch it race against other opponents!<br>I’ll walk you through on the mechanics!"
+Drag Comps,,Let’s begin by building a car!<br>Build your car by dragging the parts onto your car!
+Start Race,,"Now that your car is ready, press Start to begin the race!"
+Race ongoing,,Race ongoing
+You made it,,"You made it!<br>At the end of each race, you will earn gold depending on your performance!"
+Shop tutorial,,"Now that you have cash, spend it at the shop for better parts!<br>Or buy two of the same parts and drag them onto each other to merge them!"
+Finale,,That covers pretty much all there is to it!<br>You can now go on and win your first tournament! 
+tutorial_partdesc_engine,,That’s an engine!<br>Engines use up juice to give you boost speed!
+tutorial_partdesc_nitro,,That’s a nitro!<br>You can manually activate it during the race for a boost of speed!
+tutorial_partdesc_wheel,,That’s a wheel!<br>It gives you base speed at the start of each race!
+tutorial_partdesc_tank,,That’s a potato batery!<br>It increases your car’s juice!
