@@ -41,6 +41,7 @@ public static class ItemDefines
         nitro = 5,
         decal = 6,
         expansion = 7,
+        spoiler = 8,
     }
     public enum PartCondition
     {

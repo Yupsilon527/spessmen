@@ -435,9 +435,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:874850baf36065940894688fbb5d2937
+      m_TableCollectionName: GUID:299e978f14e42804d99591de73545f3b
     m_TableEntryReference:
-      m_KeyId: 19397667098662
+      m_KeyId: 8629957595136
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

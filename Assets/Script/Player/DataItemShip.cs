@@ -89,6 +89,26 @@ public class DataItemShip : DataItemGrid
                 }
             }
         }
+        else  if (placement.scriptable.partType == ItemDefines.PartType.spoiler)
+        {
+            bool valid = false;
+            for (int x = 0; x < shapeWidth; x++)
+            {
+                for (int y = 0; y < shapeHeight; y++)
+                {
+                    if (!shape[x, y]) continue;
+
+                    int px = oX + x;
+                    int py = oY + y;
+
+                    if (IsOccupied(px, py)) return false;
+                    if (!IsInsideBounds(px, py)) return false;
+                    if (GetValue(px, py)) return false;
+                    if (GetValue(px, py + 1)) valid = true;
+                }
+            }
+            return valid;
+        }
         else
         {
             for (int x = 0; x < shapeWidth; x++)

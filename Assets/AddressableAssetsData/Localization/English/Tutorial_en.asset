@@ -19,23 +19,65 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 1539620900864
-    m_Localized: Fairy
+    m_Localized: Hilfa
     m_Metadata:
       m_Items: []
   - m_Id: 1539826421760
-    m_Localized: Welcome!
+    m_Localized: "Welcome to Downhill Derby!<br>I\u2019m Hilfa, here to explain you
+      the basics!"
     m_Metadata:
       m_Items: []
   - m_Id: 1539830616064
-    m_Localized: Short Desc
+    m_Localized: "In Downhill Derby, you build your car and watch it race against
+      other opponents!<br>I\u2019ll walk you through on the mechanics!"
     m_Metadata:
       m_Items: []
   - m_Id: 1539830616065
-    m_Localized: Drag Comps
+    m_Localized: "Let\u2019s begin by building a car!<br>Build your car by dragging
+      the parts onto your car!"
     m_Metadata:
       m_Items: []
   - m_Id: 1539839004672
-    m_Localized: Start Race
+    m_Localized: Now that your car is ready, press Start to begin the race!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786832216064
+    m_Localized: "Aaaan we\u2019re off!<br>Remember to activate your nitro for a
+      boost of speed!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850880
+    m_Localized: You made it!<br>At the end of each race, you will earn gold depending
+      on your performance!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850881
+    m_Localized: Now that you have cash, spend it at the shop for better parts!<br>Or
+      buy two of the same parts and drag them onto each other to merge them!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850882
+    m_Localized: 'That covers pretty much all there is to it!<br>You can now go on
+      and win your first tournament! '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850883
+    m_Localized: "That\u2019s an engine!<br>Engines use up juice to give you boost
+      speed!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786970628096
+    m_Localized: "That\u2019s a nitro!<br>You can manually activate it during the
+      race for a boost of speed!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786970628097
+    m_Localized: "That\u2019s a wheel!<br>It gives you base speed at the start of
+      each race!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786970628098
+    m_Localized: "That\u2019s a potato batery!<br>It increases your car\u2019s juice!"
     m_Metadata:
       m_Items: []
   references:

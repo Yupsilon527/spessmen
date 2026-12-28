@@ -117,7 +117,6 @@ public class DragDropToken : PartButtonScaleable
                         continue;
                     if (CanAttachToSlot(nslot))
                     {
-
                         AttachToSlot(nslot, false);
                         return true;
                     }

@@ -53,7 +53,7 @@ public class GlossaryContainer : ContainerMenu
             || (partEngine && p.partType == ItemDefines.PartType.engine)
             || (partGadget && p.partType == ItemDefines.PartType.gadget)
             || (partNitro && p.partType == ItemDefines.PartType.nitro)
-            || (partDecal && p.partType == ItemDefines.PartType.decal)
+            || (partDecal && (p.partType == ItemDefines.PartType.decal || p.partType == ItemDefines.PartType.spoiler))
             || (partExpansion && p.partType == ItemDefines.PartType.expansion);
     }
     public void ResetFilters()

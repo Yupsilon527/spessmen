@@ -619,7 +619,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 1052323636, guid: c15c5690e75f0a040b733d5fd9f05877, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -3863,6 +3863,14 @@ PrefabInstance:
     - target: {fileID: 8641857879320579742, guid: 051fa3d699032244ca9a2cf4dd0378af, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650584797075936864, guid: 051fa3d699032244ca9a2cf4dd0378af, type: 3}
+      propertyPath: shipPortrait
+      value: 
+      objectReference: {fileID: 6267149285336427563}
+    - target: {fileID: 8650584797075936864, guid: 051fa3d699032244ca9a2cf4dd0378af, type: 3}
+      propertyPath: gridUpdateTime
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 8681043964903451142, guid: 051fa3d699032244ca9a2cf4dd0378af, type: 3}
       propertyPath: m_AnchorMax.y

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class PlayerShipGrid : MonoBehaviour
 {
     DataItemShip myShip;
-    public Image shipPreview;
+    public Image shipPortrait, shipPreview;
     public GridPreview grid;
     public float nextUpdate = 0;
     public float gridUpdateTime = .2f;
@@ -23,7 +23,10 @@ public class PlayerShipGrid : MonoBehaviour
     public void AssignShip(DataItemShip ship)
     {
         myShip = ship;
-        shipPreview.sprite = ship?.scriptable?.blueprint;
+        if (shipPortrait!=null)
+        shipPortrait.sprite = ship?.scriptable?.portrait;
+        if (shipPreview != null)
+            shipPreview.sprite = ship?.scriptable?.blueprint;
         UpdateGrid();
 
     }
@@ -50,7 +53,7 @@ public class PlayerShipGrid : MonoBehaviour
         if (possible.Count == 0) return;
         bool[,] shape = part.RetrieveRotated(rotation);
         foreach (var slot in possible)
-            HighlightShape(slot.x , slot.y, shape, shape.GetLength(0), shape.GetLength(1), colorValid);
+            HighlightShape(slot.x , slot.y, shape, shape.GetLength(0), shape.GetLength(1), colorValid, true);
     }
     public void UpdatePartPosition(DataItemPart part, Vector3 center, int rotation)
     {
@@ -67,7 +70,7 @@ public class PlayerShipGrid : MonoBehaviour
         }
         HighlightShape(slotCoords.x, slotCoords.y, shape, shape.GetLength(0), shape.GetLength(1), colorBloxked);
     }
-    void HighlightShape(int cx, int cy, bool[,] shape, int w, int h, Color color)
+    void HighlightShape(int cx, int cy, bool[,] shape, int w, int h, Color color, bool passible = false)
     {
         for (int x = 0; x < w; x++)
         {
@@ -81,6 +84,11 @@ public class PlayerShipGrid : MonoBehaviour
                 if (d < 0 || d >= grid.tile.Length) continue;
                 var display = grid.tile[d];
                 display.color = color;
+                if (passible && !display.enabled)
+                {
+                    display.enabled = true;
+                    display.color = new Color(color.r, color.g, color.g, color.a / 2);
+                }
             }
         }
     }
@@ -97,6 +105,7 @@ public class PlayerShipGrid : MonoBehaviour
     public void ForceHighlight()
     {
         nextUpdate = 0;
+        grid.Draw(myShip);
     }
     public void HighlightGrid(DataItemPart part, Vector2 center, int rotation)
     {

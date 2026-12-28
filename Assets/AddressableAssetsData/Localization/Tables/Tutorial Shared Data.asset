@@ -35,6 +35,38 @@ MonoBehaviour:
     m_Key: Start Race
     m_Metadata:
       m_Items: []
+  - m_Id: 124786832216064
+    m_Key: Race ongoing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850880
+    m_Key: You made it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850881
+    m_Key: Shop tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850882
+    m_Key: Finale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786953850883
+    m_Key: tutorial_partdesc_engine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786970628096
+    m_Key: tutorial_partdesc_nitro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786970628097
+    m_Key: tutorial_partdesc_wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124786970628098
+    m_Key: tutorial_partdesc_tank
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -3,6 +3,8 @@ TODO
 		3... 2... 1...
 		random parts in logo
 
+	desc for player effect
+
 	store max speed?
 	store highest level engine, wheel
 		engine used for engie
@@ -24,6 +26,9 @@ TODO
 
 
 TEST
+	player effects
+
+
 	"use again" ability mechanic 
 	double speed and infinity speed (display only)
 
