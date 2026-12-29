@@ -10,33 +10,34 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ca8244ea0e76f8419a0151a74206a65, type: 3}
-  m_Name: Speed Spoilet
+  m_Name: Speed Spoiler
   m_EditorClassIdentifier: 
-  InternalName: Speedster Decal
+  InternalName: Speed Spoiler
   announcesUnlock: 0
   condition:
     lockedByDefault: 0
-    conditions: []
+    conditions:
+    - variableName: seasons_completed_with_tutorial
+      value: 1
+      check: 4
   grid:
     width: 2
     height: 2
     cells: 01010101
   states: []
-  properties:
-  - Property: 1
-    value: 0.33
-    IncreasePerLevel: 0
-  - Property: 5
-    value: -0.33
-    IncreasePerLevel: 0
-  relative: []
+  properties: []
+  relative:
+  - baseStat: 14
+    reverse: 0
+    Property: 1
+    translation: 0.02
   abilities: []
   combos: []
   icon: {fileID: 662032806, guid: fdad8a19d1623164c927e59bc5c4736a, type: 3}
   boonRarity: 0
   partType: 8
   attach: 0
-  priceMultiplier: 0
-  weightMultiplier: 9999
+  priceMultiplier: 1
+  weightMultiplier: 1
   unique: 0
   rotating: 0

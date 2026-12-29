@@ -1,9 +1,15 @@
 TODO
-	visual
-		3... 2... 1...
-		random parts in logo
 
+	locale for unlocks
 	desc for player effect
+
+
+	FEA
+		visual
+			you are winner cup
+		if effects
+
+		descs funny sometimes?
 
 	store max speed?
 	store highest level engine, wheel
@@ -15,9 +21,6 @@ TODO
 		num decals
 		num slots (90% for character)
 
-	descs funny sometimes?
-
-	turbo button toggle
 	see race info during race
 
 	content
@@ -27,6 +30,10 @@ TODO
 
 TEST
 	player effects
+
+	spoiler/relative effects
+		effect
+		descs
 
 
 	"use again" ability mechanic 
